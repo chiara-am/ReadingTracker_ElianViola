@@ -1,4 +1,7 @@
-﻿namespace ReadingTracker_ElianViola
+﻿using System.Text.Json;
+using ReadingTracker_ElianViola.Models;
+
+namespace ReadingTracker_ElianViola
 {
     public partial class MainPage : ContentPage
     {
@@ -11,14 +14,13 @@
 
      
 
-        private void SearchButton_Clicked(object sender, EventArgs e)
+        private async void SearchButton_Clicked(object sender, EventArgs e) //async to dont freeze the screen
         {
             //read the text and removes spaces (?? stops a crash is the text is null)
             string searchText = (SearchEntry.Text ?? "").Trim();
 
             //check if box is rmpty or only has spaces
-            if (string.IsNullOrEmpty(searchText))
-            {
+            if (string.IsNullOrWhiteSpace(searchText)) {
                 //display error label
                 ErrorLabel.Text = "Please enter a book title.";
                 return;
@@ -29,11 +31,61 @@
 
             //build the webaddress, only ask for fields needed
             string url = "https://openlibrary.org/search.json?title=" + safeText
-                + "&fields=key,title,author_name,first_publish_year,cover,edition_count"
+                + "&fields=key,title,author_name,first_publish_year,cover_i,edition_count"
                 + "&limit=10"; //limit to 10 books
 
-            //clear error label
-            ErrorLabel.Text = url;
+           
+            ErrorLabel.Text = "Searching...";
+
+            //disabled search button
+            SearchButton.IsEnabled = false;
+
+            try
+            {
+
+                //send request with the shared http client
+                using var response = await App.Http.GetAsync(url); //using cleans the response when done
+
+                //chech the request worked
+                if (!response.IsSuccessStatusCode)
+                {
+
+                    ErrorLabel.Text = "Could not reach Open Libary. Try Again";
+                    return;
+                }
+
+                //read the reply as text
+                string json = await response.Content.ReadAsStringAsync();
+
+                //turn json text into a search response object(deserialize)
+                SearchResponse? data = JsonSerializer.Deserialize<SearchResponse>(json);
+
+                //check if we really got response back
+                if(data==null || data.Books.Count==0)
+                {
+
+                    ErrorLabel.Text = "No books found";
+                    return;
+                }
+
+
+                //show how many books came back
+                ErrorLabel.Text = "Found " + data.Books.Count + " books";
+
+            }
+            catch (Exception)
+            {
+
+                //error connecting, not internet, timeout,etc
+                //app should not crash
+                ErrorLabel.Text = "Something went wrong";
+
+            }
+            finally {
+                //finally always runs so the buttion will always come back
+                SearchButton.IsEnabled = true;
+            }
+
 
 
             //clear error label
