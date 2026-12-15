@@ -24,8 +24,20 @@
                 return;
             }
 
+            //escalpe texy so spaces and symmbols are safe in web address
+            string safeText = Uri.EscapeDataString(searchText);
+
+            //build the webaddress, only ask for fields needed
+            string url = "https://openlibrary.org/search.json?title=" + safeText
+                + "&fields=key,title,author_name,first_publish_year,cover,edition_count"
+                + "&limit=10"; //limit to 10 books
+
             //clear error label
-            ErrorLabel.Text = "";
+            ErrorLabel.Text = url;
+
+
+            //clear error label
+            //ErrorLabel.Text = ""; 
         }
     }
 }
