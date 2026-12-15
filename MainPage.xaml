@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReadingTracker_ElianViola.MainPage">
+             x:Class="ReadingTracker_ElianViola.MainPage"
+             Title="Reading App">
 
     <ScrollView>
 
@@ -38,7 +39,7 @@
                 Grid.Row="1"
                 Text=""
                 TextColor="Red"
-                HorizontalOptions="Center"/>
+               HorizontalOptions="Center"/>
             <!-- row 2 list of books-->
             <CollectionView
                 x:Name="ResultView"
