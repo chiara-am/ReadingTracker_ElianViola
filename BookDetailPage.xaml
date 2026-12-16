@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker_ElianViola.BookDetailPage"
+             Title="BookDetailPage">
+
+
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="10">
+
+            <!-- big cover picture-->
+            <Image 
+            x:Name="CoverImage"
+            HeightRequest="250"
+            Aspect="AspectFit"/>
+
+            <!-- the title-->
+            <Label
+                x:Name="TitleLabel"
+                FontSize="Large"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"/>
+
+            <!-- the author-->
+            <Label
+             x:Name="Author Label"
+             FontSize="Medium"
+             HorizontalOptions="Center"/>
+
+            <!-- year and number of editions-->
+            <Label
+                x:Name="YearLabel"
+                HorizontalOptions="Center"/>
+            <Label
+                x:Name="EditionsLabel"
+                HorizontalOptions="Center"/>
+
+            <!-- goes back to the search page-->
+            <Button 
+                Text="Back"
+                Clicked="BackButton_Clicked"/>
+
+        </VerticalStackLayout>
+
+
+    </ScrollView>
+
+
+
+</ContentPage>
