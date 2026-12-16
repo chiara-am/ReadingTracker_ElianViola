@@ -93,5 +93,38 @@ namespace ReadingTracker_ElianViola
             //clear error label
             //ErrorLabel.Text = ""; 
         }
+
+
+        //runs when the user taps a book in the list
+        private async Task ResultView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            //check a book was really selected 
+            if (e.CurrentSelection.Count==0)
+            {
+                return;
+            }
+
+            //open the details page
+            await Shell.Current.GoToAsync("details");
+
+            //clear the selection so the same book can be tapped again
+            ResultView.SelectedItem = null;
+
+        }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     }
 }

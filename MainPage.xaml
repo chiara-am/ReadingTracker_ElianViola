@@ -45,7 +45,9 @@
             <!-- row 2 list of books-->
             <CollectionView
                 x:Name="ResultView"
-                Grid.Row="2">
+                Grid.Row="2"
+                SelectionMode="Single"
+                SelectionChanged="ResultView_SelectionChanged">
 
             <CollectionView.ItemTemplate>
                 <!-- template that is repeated for every book-->
