@@ -32,7 +32,7 @@ namespace ReadingTracker_ElianViola
             //build the webaddress, only ask for fields needed
             string url = "https://openlibrary.org/search.json?title=" + safeText
                 + "&fields=key,title,author_name,first_publish_year,cover_i,edition_count"
-                + "&limit=10"; //limit to 10 books
+                + "&limit=20"; //limit to 20 books
 
            
             ErrorLabel.Text = "Searching...";
@@ -68,6 +68,8 @@ namespace ReadingTracker_ElianViola
                     return;
                 }
 
+                //pass it to the list of books to the collection view
+                ResultView.ItemsSource = data.Books;
 
                 //show how many books came back
                 ErrorLabel.Text = "Found " + data.Books.Count + " books";

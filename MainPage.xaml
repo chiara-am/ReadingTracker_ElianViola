@@ -9,7 +9,7 @@
         <!-- three rows(search bar, error message,result list) -->
         <Grid
             Padding="15"
-            RowDefinitions="Auto,Auto,Auto,*"
+            RowDefinitions="Auto,Auto,*"
             RowSpacing="10">
 
 
@@ -40,14 +40,42 @@
                 Text=""
                 TextColor="Red"
                HorizontalOptions="Center"/>
+         
+            
             <!-- row 2 list of books-->
             <CollectionView
                 x:Name="ResultView"
-                Grid.Row="2"/>
+                Grid.Row="2">
 
-        </Grid>
-
+            <CollectionView.ItemTemplate>
+                <!-- template that is repeated for every book-->
+                <DataTemplate>
+                    <VerticalStackLayout Padding="10">
+                     <!-- binding: show this property of one book-->
+                        <Label
+                            Text="{Binding Title}"
+                            FontSize="Medium"
+                            FontAttributes="Bold"/>
+                     <!-- the auhtor list joined itno one text-->
+                            <Label 
+                             Text="{Binding AuthorText}"
+                             FontSize="Small"/>
+                        
+                     <!-- the year the book was first published-->
+                            <Label
+                            Text="{Binding FirstPublishYear}"
+                            FontSize="Small"/>
+                   
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+            
+            
+            
+            
+            
+            
+      </Grid>
     </ScrollView>
-
-
 </ContentPage>

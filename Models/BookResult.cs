@@ -12,6 +12,7 @@ public class BookResult
     //open library id
     [JsonPropertyName("key")]
     public string Key { get; set; } = "";
+   
     // book title
     [JsonPropertyName("title")]
     public string Title { get; set; } = "";
@@ -20,15 +21,38 @@ public class BookResult
     [JsonPropertyName("author_name")]
     public List<string> AuthorNames { get; set; } = new List<string>();
 
-    // publishing yeat, if year missing -> 0
-    [JsonPropertyName("publishing_year")]
-    public int PublishingYear { get; set; }
+    // publishing yeat, if year missing is 0
+    [JsonPropertyName("first_publish_year")]
+    public int FirstPublishYear { get; set; }
 
-    //book cover. if not cover -> 0
-    [JsonPropertyName("cover_id")]
+    //book cover. if not cover is 0
+    [JsonPropertyName("cover_i")]
     public int CoverId { get; set; }
 
     [JsonPropertyName("edition_count")]
     public int EditionCount { get; set; }
+
+
+    //joins the authior list into one text
+    [JsonIgnore] //is not read from json
+    public string AuthorText {
+
+        get {
+            //if no authors in the data, show a placeholder text
+            if (AuthorNames.Count==0){
+                return "Unknown author";
+            }
+
+            //joins the list into one text separated by commas
+            return string.Join(",",AuthorNames);
+        }
+    }
+
+
+
+
+
+
+
 
 }
