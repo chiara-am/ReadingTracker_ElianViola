@@ -50,24 +50,42 @@
             <CollectionView.ItemTemplate>
                 <!-- template that is repeated for every book-->
                 <DataTemplate>
-                    <VerticalStackLayout Padding="10">
-                     <!-- binding: show this property of one book-->
-                        <Label
+
+                        <!-- cover on the left, text on the right-->
+                        <Grid
+                        Padding="10"
+                        ColumnDefinitions="80,*"
+                        ColumnSpacing="10" >
+
+                            <!-- the cover picture-->
+                            <Image
+                                Grid.Column="0"
+                                Source="{Binding CoverUrl}"
+                                HeightRequest="110"
+                                Aspect="AspectFill"/>
+                            <!-- the text on the right-->
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                VerticalOptions="Center">
+
+                                <!-- binding: show this property of one book-->
+                                <Label
                             Text="{Binding Title}"
                             FontSize="Medium"
                             FontAttributes="Bold"/>
-                     <!-- the auhtor list joined itno one text-->
-                            <Label 
+                                <!-- the auhtor list joined itno one text-->
+                                <Label 
                              Text="{Binding AuthorText}"
                              FontSize="Small"/>
-                        
-                     <!-- the year the book was first published-->
-                            <Label
+
+                                <!-- the year the book was first published-->
+                                <Label
                             Text="{Binding FirstPublishYear}"
                             FontSize="Small"/>
-                   
-                    </VerticalStackLayout>
-                </DataTemplate>
+
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
             

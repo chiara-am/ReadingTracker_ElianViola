@@ -51,6 +51,23 @@ public class BookResult
 
 
 
+    //builds the cover picture address from the cover number
+    [JsonIgnore] //is not read from json
+    public string CoverUrl
+    {
+
+        get
+        {
+            //if no cover use placeholder image instead
+            if ( CoverId == 0)
+            {
+                return "placeholder.jpeg";
+            }
+
+            //open library cover address
+            return "https://covers.openlibrary.org/b/id/" +CoverId+ "-M.jpg"; //m means medium size
+        }
+    }
 
 
 
