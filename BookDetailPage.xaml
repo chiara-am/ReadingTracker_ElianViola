@@ -26,7 +26,7 @@
 
             <!-- the author-->
             <Label
-             x:Name="Author Label"
+             x:Name="AuthorLabel"
              FontSize="Medium"
              HorizontalOptions="Center"/>
 
