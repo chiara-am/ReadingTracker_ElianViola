@@ -13,14 +13,17 @@
             Route="Search"
             ContentTemplate="{DataTemplate local:MainPage}"/>
 
-        <!-- Tab1: the search page-->
+        <!-- Tab2: the library page-->
         <ShellContent
         Title="Library"
         Route="Library"
         ContentTemplate="{DataTemplate local:LibraryPage}"/>
 
-
-
+        <!-- Tab3: the review page-->
+        <ShellContent
+         Title="Edit"
+         Route="Edit"
+         ContentTemplate="{DataTemplate local:LibraryEditPage}"/>
 
     </TabBar>
 

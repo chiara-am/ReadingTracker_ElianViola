@@ -36,11 +36,7 @@
 
             <Label Text="Total Pages" 
                     FontAttributes="Bold"/>
-            <Entry 
-                x:Name="TotalPagesEntry"
-                Keyboard="Numeric"
-                Placeholder="Total Pages"/>
-            
+
             <!-- rating from 0 to 5-->
             <Label Text="Rating (0 to 5)"
                    FontAttributes="Bold" />
@@ -49,10 +45,30 @@
                 Minimum="0"
                 Maximum="5"
                 Increment="1"/>
+            
             <Label x:Name="RatingLabel" 
                    Text="0"/>
+            
+            <!-- review text -->
+            <Label 
+                Text="Review"
+                FontAttributes="Bold"/>
+            <Editor
+                x:Name="ReviewEditor"
+                Placeholder="Write your review"
+                HeightRequest="120"/>
+            
+            <!--error message if something is wrong-->
+            <Label
+                x:Name="MessageLabel"
+                TextColor="Red"/>
 
-
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Save" 
+                        Clicked="SaveButton_Clicked"/>
+                <Button Text="Cancel" 
+                     Clicked="CancelButton_Clicked"/>
+            </HorizontalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
