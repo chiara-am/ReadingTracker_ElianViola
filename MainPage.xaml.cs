@@ -96,13 +96,23 @@ namespace ReadingTracker_ElianViola
 
 
         //runs when the user taps a book in the list
-        private async Task ResultView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private async void ResultView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             //check a book was really selected 
-            if (e.CurrentSelection.Count==0)
+            // checks the type and gives a variable
+            if (e.CurrentSelection.Count==0 || e.CurrentSelection[0] is not BookResult book)
             {
                 return;
             }
+
+            //put the book in a dictionary, the book must match the queryproperty 
+            //on detail page
+            Dictionary<string, object> parameters = new Dictionary<string, object>
+            {
+                { "Book", book}
+
+            };
+
 
             //open the details page
             await Shell.Current.GoToAsync("details");
