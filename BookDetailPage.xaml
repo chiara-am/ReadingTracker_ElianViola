@@ -43,10 +43,11 @@
                 Text="Back"
                 Clicked="BackButton_Clicked"/>
 
-            <!-- add this book to the users library
+            <!-- add this book to the users library -->
             <Button
+                
                 Text="Add to Library"
-                Clicked="AddButton_Clicked"/> -->
+                Clicked="AddButton_Clicked"/> 
 
         </VerticalStackLayout>
 

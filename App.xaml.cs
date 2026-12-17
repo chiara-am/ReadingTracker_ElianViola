@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using ReadingTracker_ElianViola.Models;
 
 namespace ReadingTracker_ElianViola
 {
@@ -6,6 +7,9 @@ namespace ReadingTracker_ElianViola
     {
         //one Http client shared by the whole app
         public static HttpClient Http { get; } = new HttpClient();
+     
+        //one list of library books shared by the whole app
+        public static List<LibraryBook> Library { get; } = new List<LibraryBook>();
         public App()
         {
             InitializeComponent();
