@@ -14,7 +14,23 @@ namespace ReadingTracker_ElianViola.Models
         public int FirstPublishYear { get; set; }
         public int CoverId { get; set; }
 
+        //builds the cover picture address form the cover number
+        public string CoverUrl
+        {
+            get {
 
+                //If no cover avialable, show placeholder
+                if (CoverId == 0) {
+                    return "placeholder.jpeg";
+                }
+
+                return "https://covers.openlibrary.org/b/id/" 
+                    +CoverId+ "-M.jpg";
+
+            }
+
+
+        }
 
 
 

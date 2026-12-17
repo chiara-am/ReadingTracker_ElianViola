@@ -27,32 +27,35 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <VerticalStackLayout Padding="10">
+                    <!-- place the cover and book details next to each other -->
+                    <HorizontalStackLayout Padding="10" Spacing="15">
 
                         <!-- display the cover -->
                         <Image 
-                           Source="{Binding CoverId}"
-                           HeightRequest="80"
-                           WidthRequest="60"
+                           Source="{Binding CoverUrl}"
+                           HeightRequest="100"
+                           WidthRequest="70"
                            Aspect="AspectFit"/>
 
-                        <!-- display thr book title -->
-                        <Label Text="{Binding Title}"
+                        <!-- display the book information -->
+                        <VerticalStackLayout VerticalOptions="Center">
+
+                            <!-- display thr book title -->
+                            <Label Text="{Binding Title}"
                                FontSize="18"
                                FontAttributes="Bold"/>
 
-                        <!-- display thr author name -->
-                        <Label Text="{Binding AuthorLabel}"
+                            <!-- display thr author name -->
+                            <Label Text="{Binding AuthorLabel}"
                                FontSize="14"/>
 
-                        <!-- display the first publication year -->
-                        <Label Text="{Binding FirstPublishYear}"
+                            <!-- display the first publication year -->
+                            <Label Text="{Binding FirstPublishYear}"
                          FontSize="12"/>
 
-                    </VerticalStackLayout>
+                        </VerticalStackLayout>
 
-
-
+                    </HorizontalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 

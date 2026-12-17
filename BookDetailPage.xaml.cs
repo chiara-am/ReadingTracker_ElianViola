@@ -75,7 +75,6 @@ public partial class BookDetailPage : ContentPage
 			CoverId = Book.CoverId
 		};
 
-
 		//Add the copy to the shared list
 		App.Library.Add(newBook);
 
