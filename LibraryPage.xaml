@@ -51,9 +51,9 @@
 
                             <!-- display the first publication year -->
                             <Label Text="{Binding FirstPublishYear}"
-                         FontSize="12"/>
+                              FontSize="12"/>
 
-                            <!-- display the reading status -->#
+                            <!-- display the reading status -->
                             <Label Text="{Binding Status}"
                                    FontSize="12"
                                    TextColor="Violet"/>
