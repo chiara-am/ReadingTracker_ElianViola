@@ -115,7 +115,7 @@ namespace ReadingTracker_ElianViola
 
 
             //open the details page
-            await Shell.Current.GoToAsync("details");
+            await Shell.Current.GoToAsync("details", parameters);
 
             //clear the selection so the same book can be tapped again
             ResultView.SelectedItem = null;
