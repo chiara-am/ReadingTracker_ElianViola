@@ -3,17 +3,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_ElianViola.LibraryPage"
              Title="LibraryPage">
-  
-    
-    <VerticalStackLayout>
+
+
+    <VerticalStackLayout Padding="20">
+        <!-- heading -->
         <Label 
-            Text="Your library is empty"
-            VerticalOptions="Center" 
+            Text="Your Library"
+            FontSize="24"
             HorizontalOptions="Center" />
+
+        <!-- display all books saved in the library -->
+        <CollectionView x:Name="LibraryCollection">
+
+            <!-- message displayed when there are no books -->
+            <CollectionView.EmptyView>
+                <Label Text="Your library is empty"
+              HorizontalOptions="Center"
+              VerticalOptions="Center"/>
+            </CollectionView.EmptyView>
+
+
+            <!-- decides how each book will look -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <VerticalStackLayout Padding="10">
+
+                        <!-- display thr book title -->
+                        <Label Text="{Binding Title}"
+                               FontSize="18"
+                               FontAttributes="Bold"/>
+
+                        <!-- display thr author name -->
+                        <Label Text="{Binding AuthorLabel}"
+                               FontSize="14"/>
+
+                        <!-- display the first publication year -->
+                        <Label Text="{Binding FirstPublishYear}"
+                         FontSize="12"/>
+
+                    </VerticalStackLayout>
+
+
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
     </VerticalStackLayout>
-
-
-
-
 
 </ContentPage>

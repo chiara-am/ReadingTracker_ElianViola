@@ -79,7 +79,7 @@ public partial class BookDetailPage : ContentPage
 		//Add the copy to the shared list
 		App.Library.Add(newBook);
 
-		await DisplayAlertAsync("Library", "This book is already in your library", "OK");
+		await DisplayAlertAsync("Library", "Book added successfully", "OK");
 	
 	
 	
