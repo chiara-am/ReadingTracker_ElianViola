@@ -68,7 +68,7 @@ public partial class BookDetailPage : ContentPage
 		LibraryBook newBook = new LibraryBook
 		{
 
-			Keyboard = Book.Key,
+			Key = Book.Key,
 			Title = Book.Title,
 			AuthorLabel = Book.AuthorText,
 			FirstPublishYear = Book.FirstPublishYear,
