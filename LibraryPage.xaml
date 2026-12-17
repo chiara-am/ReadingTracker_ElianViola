@@ -53,6 +53,11 @@
                             <Label Text="{Binding FirstPublishYear}"
                          FontSize="12"/>
 
+                            <!-- display the reading status -->#
+                            <Label Text="{Binding Status}"
+                                   FontSize="12"
+                                   TextColor="Violet"/>
+
                         </VerticalStackLayout>
 
                     </HorizontalStackLayout>

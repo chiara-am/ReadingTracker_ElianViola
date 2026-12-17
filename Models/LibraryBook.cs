@@ -33,6 +33,19 @@ namespace ReadingTracker_ElianViola.Models
         }
 
 
+        //reading status: want to read, currently reading and completed
+        public string Status { get; set; } = "Want to read";
+
+
+        //progress: page user is on and the total pages
+        public int CurrentPage { get; set; }
+        public int TotalPages { get; set; }
+
+        //rating 0 to 5 and review
+        public int Rating { get; set; }
+        public String Review { get; set; } = "";
+
+
 
 
     }
