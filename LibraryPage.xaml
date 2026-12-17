@@ -29,6 +29,13 @@
 
                     <VerticalStackLayout Padding="10">
 
+                        <!-- display the cover -->
+                        <Image 
+                           Source="{Binding CoverId}"
+                           HeightRequest="80"
+                           WidthRequest="60"
+                           Aspect="AspectFit"/>
+
                         <!-- display thr book title -->
                         <Label Text="{Binding Title}"
                                FontSize="18"
