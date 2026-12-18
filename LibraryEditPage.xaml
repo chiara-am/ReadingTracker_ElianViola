@@ -48,7 +48,8 @@
                 x:Name="RatingStepper"
                 Minimum="0"
                 Maximum="5"
-                Increment="1"/>
+                Increment="1"
+                ValueChanged="RatingStepper_ValueChanged" />
             
             <Label x:Name="RatingLabel" 
                    Text="0"/>
