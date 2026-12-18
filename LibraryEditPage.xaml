@@ -18,7 +18,8 @@
             <Label Text="Status" FontAttributes="Bold"/>
             <Picker 
                 x:Name="StatusPicker"
-                Title="Choose a status">
+                Title="Choose a status"
+                SelectedIndexChanged="StatusPicker_SelectedIndexChanged">
                 <Picker.Items>
                     <x:String>Want to Read</x:String>
                     <x:String>Currenty Reading</x:String>
@@ -39,7 +40,8 @@
             <Entry 
                 x:Name="TotalPagesEntry"
                 Keyboard="Numeric"
-                Placeholder="Total Pages" />
+                Placeholder="Total Pages"
+                TextChanged="TotalPagesEntry_TextChanged"/>
 
             <!-- rating from 0 to 5-->
             <Label Text="Rating (0 to 5)"
