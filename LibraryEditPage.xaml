@@ -9,7 +9,7 @@
             Spacing="10">
             <!--show book title -->
             <Label 
-                x:Name="TitleTable"
+                x:Name="TitleLabel"
                 FontSize="Large"
                 FontAttributes="Bold"
                 HorizontalOptions="Center" />
@@ -20,7 +20,7 @@
                 x:Name="StatusPicker"
                 Title="Choose a status">
                 <Picker.Items>
-                    <x:String>Want to read</x:String>
+                    <x:String>Want to Read</x:String>
                     <x:String>Currenty Reading</x:String>
                     <x:String>Completed</x:String>
                 </Picker.Items>
@@ -30,12 +30,16 @@
             <Label Text="Current Page"
                    FontAttributes="Bold"/>
             <Entry
-                x:Name="TotalPagesEntry"
+                x:Name="CurrentPagesEntry"
                 Keyboard="Numeric"
-                Placeholder="Total Pages"/>
+                Placeholder="Current Page"/>
 
             <Label Text="Total Pages" 
                     FontAttributes="Bold"/>
+            <Entry 
+                x:Name="TotalPagesEntry"
+                Keyboard="Numeric"
+                Placeholder="Total Pages" />
 
             <!-- rating from 0 to 5-->
             <Label Text="Rating (0 to 5)"

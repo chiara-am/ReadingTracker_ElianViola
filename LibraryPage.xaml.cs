@@ -1,5 +1,7 @@
 namespace ReadingTracker_ElianViola;
 
+using ReadingTracker_ElianViola.Models;
+
 public partial class LibraryPage : ContentPage
 {
 	public LibraryPage()
@@ -20,10 +22,33 @@ public partial class LibraryPage : ContentPage
 		LibraryCollection.ItemsSource = App.Library;
     }
 
+	//runs when the user taps a book in the library
+	private async void LibraryCollection_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+
+		//clearing the selection fires this again
+		if (e.CurrentSelection.Count == 0) {
+			return;
+		}
+
+		//get the tapped book
+		LibraryBook? book = e.CurrentSelection[0] as LibraryBook;
+		if (book == null)
+		{ return;
+		}
+
+		//put the book in a dictionary with the name "LibraryBook"
+		Dictionary<string, object> parameters = new Dictionary<string, object>
+		{
+			{ "LibraryBook", book }
+		};
+
+		//open the edit page and send the book with it
+		await Shell.Current.GoToAsync("libraryedit", parameters);
+	
+		
 
 
 
-
-
+	}
 
 }

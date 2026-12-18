@@ -13,7 +13,9 @@
             HorizontalOptions="Center" />
 
         <!-- display all books saved in the library -->
-        <CollectionView x:Name="LibraryCollection">
+        <CollectionView x:Name="LibraryCollection"
+                        SelectionMode="Single"
+                        SelectionChanged="LibraryCollection_SelectionChanged">
 
             <!-- message displayed when there are no books -->
             <CollectionView.EmptyView>

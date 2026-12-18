@@ -12,7 +12,7 @@ public partial class LibraryEditPage : ContentPage
 
     }
 
-    private async Task CancelButton_Clicked(object sender, EventArgs e)
+    private async void CancelButton_Clicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
     }
