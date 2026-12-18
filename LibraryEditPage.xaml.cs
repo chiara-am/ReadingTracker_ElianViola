@@ -22,6 +22,7 @@ public partial class LibraryEditPage : ContentPage
             return;
         }
 
+        //fill the fields
         TitleLabel.Text = Book.Title;
         StatusPicker.SelectedItem = Book.Status;
         CurrentPagesEntry.Text = Book.CurrentPage.ToString();
@@ -92,18 +93,12 @@ public partial class LibraryEditPage : ContentPage
             currentPage = totalpages;
         }
 
-        //everythinh is valid so update the book
+        //everything is valid so update the book
         //same object as in app.library
         Book.Status = status;
         Book.CurrentPage = currentPage;
         Book.TotalPages = totalpages;
         
-
-
-        //go back to the library tab
-        await Shell.Current.GoToAsync("..");
-        //save the whole library to the Json File
-        await App.SaveLibraryAsync();
 
         //ratinf and review only count when the book is completed
         if (status == "Completed")
@@ -117,6 +112,12 @@ public partial class LibraryEditPage : ContentPage
         
         }
 
+
+
+        //go back to the library tab
+        await Shell.Current.GoToAsync("..");
+        //save the whole library to the Json File
+        await App.SaveLibraryAsync();
 
 
 

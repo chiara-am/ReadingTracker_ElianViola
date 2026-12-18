@@ -11,6 +11,37 @@
             Text="Your Library"
             FontSize="24"
             HorizontalOptions="Center" />
+        
+        <!-- search the library by title-->
+        <Entry 
+            x:Name="LibrarySearchEntry"
+            Placeholder="Search your library"
+            TextChanged="LibrarySearchEntry_TextChanged" />
+        
+        <!--filter  by status-->
+        <Picker 
+            x:Name="FilterPicker"
+            Title="Filter by status"
+            SelectedIndexChanged="FilterPickerOptions_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>All</x:String>
+                <x:String>Want to Read</x:String>
+                <x:String>Currently Reading</x:String>
+                <x:String>Completed</x:String>
+            </Picker.Items>
+        </Picker>
+
+        <!-- choose how to sort-->
+        <Picker 
+            x:Name="SortPicker"
+            Title="Sort by"
+            SelectedIndexChanged="FilterPickerOptions_SelectedIndexChanged">
+            <Picker.Items>
+                <x:String>Title</x:String>
+                <x:String>Ratings</x:String>
+                <x:String>Year</x:String>
+            </Picker.Items>
+        </Picker>
 
         <!-- display all books saved in the library -->
         <CollectionView x:Name="LibraryCollection"

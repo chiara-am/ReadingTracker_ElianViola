@@ -9,7 +9,7 @@ public partial class LibraryPage : ContentPage
         InitializeComponent();
 
         //display the book stored in the shared library list
-        LibraryCollection.ItemsSource = App.Library;
+        //LibraryCollection.ItemsSource = App.Library;
     }
 
     //runs when the library page is about to appear on screen
@@ -18,9 +18,61 @@ public partial class LibraryPage : ContentPage
         base.OnAppearing();
 
         //refresh the list and show any newly added book
-        LibraryCollection.ItemsSource = null;
-        LibraryCollection.ItemsSource = App.Library;
+        //  LibraryCollection.ItemsSource = null;
+        //  LibraryCollection.ItemsSource = App.Library;
+
+        if (FilterPicker.SelectedIndex<0) {
+            FilterPicker.SelectedIndex = 0;
+        }
+
+        if (SortPicker.SelectedIndex < 0)
+        {
+            SortPicker.SelectedIndex = 0;
+        }
+
+        RefreshList();
     }
+
+    private void RefreshList()
+    {
+        string search = (LibrarySearchEntry.Text ?? "").Trim().ToLower();
+        string filter = FilterPicker.SelectedItem?.ToString() ?? "All";
+        string sort = SortPicker.SelectedItem?.ToString() ?? "Title";
+
+        //a new list so app itself is never changed
+        List<LibraryBook> shown = new List<LibraryBook>();
+        foreach (LibraryBook book in App.Library)
+        {
+            //search the title must contain the typed text
+            if (search !="" && !book.Title.ToLower().Contains(search)) {
+                continue;
+            }
+
+            //filter the status must match unless is all
+            if (filter != "All" && book.Status !=filter)
+            {
+                continue;
+            }
+
+            shown.Add(book);
+
+
+        }
+
+        //sprt the new list
+        if (sort == "Title") {
+            shown = shown.OrderBy(b => b.Title).ToList();
+        } else if (sort == "Ratings") {
+            shown = shown.OrderByDescending(b => b.Rating).ToList();
+        }
+        else if (sort == "Year")
+        {
+            shown = shown.OrderBy(b => b.FirstPublishYear).ToList();
+        }
+
+        LibraryCollection.ItemsSource = shown;
+    }
+
 
     //runs when the user taps a book in the library
     private async void LibraryCollection_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -55,4 +107,15 @@ public partial class LibraryPage : ContentPage
 
     }
 
+    private void LibrarySearchEntry_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        RefreshList();
+    }
+
+    private void FilterPickerOptions_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        RefreshList();
+    }
+
+  
 }
