@@ -8,16 +8,17 @@ public partial class LibraryEditPage : ContentPage
 {
     //the book we are editing, the same object as in app.library
     public LibraryBook? Book { get; set; }
-	public LibraryEditPage()
-	{
-		InitializeComponent();
-	}
+    public LibraryEditPage()
+    {
+        InitializeComponent();
+    }
 
     //the book arries after the constructor,so the screen fills here
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        if (Book == null) {
+        if (Book == null)
+        {
             return;
         }
 
@@ -34,7 +35,8 @@ public partial class LibraryEditPage : ContentPage
     //runs when the save button is clicked
     private async void SaveButton_Clicked(object sender, EventArgs e)
     {
-        if (Book == null) {
+        if (Book == null)
+        {
             return;
         }
 
@@ -43,7 +45,7 @@ public partial class LibraryEditPage : ContentPage
             || !int.TryParse(TotalPagesEntry.Text, out int totalpages))
         {
             MessageLabel.Text = "Pages must be a whole number";
-            return;            
+            return;
         }
 
         //pages cannot be negative
@@ -58,11 +60,12 @@ public partial class LibraryEditPage : ContentPage
         {
             MessageLabel.Text = "Current page cannot be bigger than the total pages";
             return;
-        
+
         }
 
         //make sure a status was choosen
-        if (StatusPicker.SelectedItem == null) {
+        if (StatusPicker.SelectedItem == null)
+        {
             MessageLabel.Text = "Please choose a status";
             return;
         }
@@ -78,6 +81,8 @@ public partial class LibraryEditPage : ContentPage
 
         //go back to the library tab
         await Shell.Current.GoToAsync("..");
+        //save the whole library to the Json File
+        await App.SaveLibraryAsync();
 
 
     }

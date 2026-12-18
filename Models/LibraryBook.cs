@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace ReadingTracker_ElianViola.Models
 {
@@ -17,15 +18,17 @@ namespace ReadingTracker_ElianViola.Models
         //builds the cover picture address form the cover number
         public string CoverUrl
         {
-            get {
+            get
+            {
 
                 //If no cover avialable, show placeholder
-                if (CoverId == 0) {
+                if (CoverId == 0)
+                {
                     return "placeholder.jpeg";
                 }
 
-                return "https://covers.openlibrary.org/b/id/" 
-                    +CoverId+ "-M.jpg";
+                return "https://covers.openlibrary.org/b/id/"
+                    + CoverId + "-M.jpg";
 
             }
 
@@ -46,7 +49,36 @@ namespace ReadingTracker_ElianViola.Models
         public String Review { get; set; } = "";
 
 
+        //builds a text like page 50 of 300
+        [JsonIgnore]
+        public string ProgressText
+        {
+            get
+            {
+                //if no total pages entered yet show short text
+                if (TotalPages == 0)
+                {
+                    return "No progress yet";
+
+                }
+
+                return "Page " + CurrentPage + " of " + TotalPages;
+            }
+        }
+
+        //builds a text like rating 4/5 
+        [JsonIgnore]
+        public string RatingText
+        {
+            get
+            {
+                return "Rating: " + Rating + " /5";
+            }
+        }
+
+
 
 
     }
+
 }

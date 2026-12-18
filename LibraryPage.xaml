@@ -59,6 +59,15 @@
                             <Label Text="{Binding Status}"
                                    FontSize="12"
                                    TextColor="Violet"/>
+                            <!-- display  the progress-->
+                            <Label Text="{Binding ProgressText}"
+                                   FontSize="12"
+                                   TextColor="Violet"/>
+
+                            <!--display the rating-->
+                            <Label Text="{Binding RatingText}"
+                                   FontSize="12"
+                                   TextColor="Violet"/>
 
                         </VerticalStackLayout>
 
