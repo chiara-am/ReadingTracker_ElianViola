@@ -17,7 +17,7 @@ public partial class LibraryPage : ContentPage
     {
         base.OnAppearing();
 
-		//refresh the list show any newly added book
+		//refresh the list and show any newly added book
 		LibraryCollection.ItemsSource = null;
 		LibraryCollection.ItemsSource = App.Library;
     }
@@ -44,8 +44,9 @@ public partial class LibraryPage : ContentPage
 
 		//open the edit page and send the book with it
 		await Shell.Current.GoToAsync("libraryedit", parameters);
-	
-		
+
+		//library so the same book can be tapped again
+		LibraryCollection.SelectedItem = null;
 
 
 
