@@ -8,4 +8,88 @@ public partial class StatsPage : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    //runs every time the user opens the stats tab
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        //load the saved goal
+        int goal = Preferences.Default.Get("ReadingGoal", 0);
+        GoalEntry.Text = goal.ToString();
+        UpdateStats();
+    }
+
+    private void UpdateStats()
+    {
+
+        int want = 0;
+        int reading = 0;
+        int completed = 0;
+        int ratingTotal = 0;
+
+        foreach (LibraryBook book in App.Library) 
+        {
+
+            if (book.Status == "Want to read")
+            {
+                want++;
+            } else if (book.Status == "Currently Reading")
+            {
+                reading++;
+            } else if (book.Status == "Completed")
+            {
+                completed++;
+                ratingTotal += book.Rating;
+            }       
+        }
+
+        TotalLabel.Text = "Books in library: " + App.Library.Count;
+        WantLabel.Text = "Want to Read: " +want;
+        ReadingLabel.Text = "Currently Reading: " + reading;
+        CompletedLabel.Text = "Completed: " + completed;
+
+        //average rating of completed books 
+        if (completed > 0) {
+            double average = (double)ratingTotal / completed;
+            AverageLabel.Text = "Average rating: " + average.ToString("f1");
+        }
+        else
+        {
+            AverageLabel.Text = "Average rating: no completed books yet";
+        }
+
+        //progress towards goal
+        int savedGoal = Preferences.Default.Get("ReadingGoal", 0);
+
+        if (savedGoal > 0)
+        {
+            GoalLabel.Text = completed + " of " + savedGoal + " books completed";
+            //progress must be between 0 and 1
+            GoalProgress.Progress = Math.Min(1.0, (double)completed / savedGoal);
+        }
+        else {
+            GoalLabel.Text = "Set a goal to track yoour progress";
+            //progress must be between 0 and 1
+            GoalProgress.Progress = 0;
+        }
+
+
+    }
+    private void SaveGoalButton_Clicked(object sender, EventArgs e)
+    {
+        if (!int.TryParse(GoalEntry.Text, out int goal)) {
+            MessageLabel.Text = "Goal must be a whole number of 1 or more";
+            return;
+        }
+
+        MessageLabel.Text = "";
+
+        //save the goal so it is resorted when the app restarts
+        Preferences.Default.Set("ReadingGoal", goal);
+
+        UpdateStats();
+    }
+
+
 }
