@@ -31,10 +31,15 @@
          Route="Stats"
         ContentTemplate="{DataTemplate local:StatsPage}"/>
 
+        <!-- Tab3: the review page : for testing only -->
+        <ShellContent
+        Title="Settings"
+        Route="Settings"
+         ContentTemplate="{DataTemplate local:SettingsPage}"/>
 
-        
-        
-        
+
+
+
     </TabBar>
 
 </Shell>

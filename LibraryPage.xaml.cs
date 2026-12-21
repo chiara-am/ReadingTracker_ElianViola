@@ -24,12 +24,31 @@ public partial class LibraryPage : ContentPage
         if (FilterPicker.SelectedIndex<0) {
             FilterPicker.SelectedIndex = 0;
         }
+        
+        //cover size setting
+        string size = Preferences.Default.Get("CoverSize", "Small");
+        Resources["CoverHeight"] = size == "Large" ? 140.0 : 80.0;
 
+        //default filter settings, used when the pafe first opens
+        if (FilterPicker.SelectedIndex < 0) {
+            FilterPicker.SelectedItem = Preferences.Default.Get("DefaultFilter", "All");
+            
+            //if the saves text is not in the list use all
+            if(FilterPicker.SelectedIndex < 0)
+            {
+                FilterPicker.SelectedIndex = 0;
+            }
+        }
         RefreshList();
     }
 
     private void RefreshList()
     {
+        //stop if the filter is not ready yet
+        if (FilterPicker.SelectedIndex<0) {
+            return;
+        }
+
         string search = (LibrarySearchEntry.Text ?? "").Trim().ToLower();
         string filter = FilterPicker.SelectedItem?.ToString() ?? "All";
 

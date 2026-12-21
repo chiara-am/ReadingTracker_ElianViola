@@ -93,6 +93,23 @@ namespace ReadingTracker_ElianViola
                 //if damaged fille ignore it and starts with an empty library
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
+
+
+            //apply the saved theme when the app starts
+            ApplyTheme();
+
         }
+    
+        public static void ApplyTheme()
+        {
+            bool dark = Preferences.Default.Get("DarkTheme", false);
+
+            if (Application.Current !=null) {
+                Application.Current.UserAppTheme = dark ? AppTheme.Dark : AppTheme.Light;
+            }
+        }
+    
+    
+    
     }
 }

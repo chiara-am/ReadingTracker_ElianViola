@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="ReadingTracker_ElianViola.SettingsPage"
+             Title="SettingsPage">
+
+
+
+    <ScrollView>
+        <VerticalStackLayout 
+            Padding="20"
+            Spacing="10">
+            <!-- settings 1: app theme-->
+            <Label 
+                Text="App Theme"
+                FontAttributes="Bold"/>
+            <Switch 
+                x:Name="ThemeSwitch"
+                Toggled="ThemeSwitch_Toggled"/>
+
+            <!-- settings 2: which filter the library starts with-->
+            <Label 
+                 Text="Default library filter"
+                 FontAttributes="Bold"/>
+            <Picker
+                x:Name="DefaultFilterPicker"
+                SelectedIndexChanged="DefaultFilterPicker_SelectedIndexChanged">
+                <Picker.Items>
+                    <x:String>All</x:String>
+                    <x:String>Want to Read</x:String>
+                    <x:String>Currently Reading</x:String>
+                    <x:String>Completed</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!--setting 3: size if the covers in the library-->
+            <Label 
+                 Text="Cover Size in Library"
+                 FontAttributes="Bold"/>
+
+            <Picker
+              x:Name="CoverSizePicker"
+               SelectedIndexChanged="CoverSizePicker_SelectedIndexChanged">
+                <Picker.Items>
+                    <x:String>Small</x:String>
+                    <x:String>Medium</x:String>
+                    <x:String>Large</x:String>
+                </Picker.Items>
+            </Picker>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

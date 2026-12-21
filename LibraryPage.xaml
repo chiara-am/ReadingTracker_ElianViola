@@ -3,9 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_ElianViola.LibraryPage"
              Title="LibraryPage">
+    <ContentPage.Resources>
+        <x:Double 
+         x:Key="CoverHeight"> 100
+        </x:Double>
+    </ContentPage.Resources>
 
 
-    <Grid 
+            <Grid 
         Padding="20"
         RowDefinitions="Auto,Auto,Auto,*"
         RowSpacing="10">
@@ -62,7 +67,7 @@
                         <!-- display the cover -->
                         <Image 
                            Source="{Binding CoverUrl}"
-                           HeightRequest="100"
+                           HeightRequest="{DynamicResource CoverHeight}"
                            WidthRequest="70"
                            Aspect="AspectFit"/>
 
