@@ -32,6 +32,11 @@ public class BookResult
     [JsonPropertyName("edition_count")]
     public int EditionCount { get; set; }
 
+    //average page count returned, OpenLibrary not always include page count
+    [JsonPropertyName("number_of_pages_median")]
+    public int TotalPages { get; set; } = 0;
+
+
 
     //joins the authior list into one text
     [JsonIgnore] //is not read from json
@@ -68,8 +73,5 @@ public class BookResult
             return "https://covers.openlibrary.org/b/id/" +CoverId+ "-M.jpg"; //m means medium size
         }
     }
-
-
-
 
 }

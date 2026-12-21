@@ -47,6 +47,8 @@
                     <x:String>Large</x:String>
                 </Picker.Items>
             </Picker>
+            
+         
 
         </VerticalStackLayout>
     </ScrollView>

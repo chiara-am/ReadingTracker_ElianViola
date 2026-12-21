@@ -22,16 +22,19 @@ public partial class LibraryEditPage : ContentPage
             return;
         }
 
-        //fill the fields
+        //fill the fields with the book information
         TitleLabel.Text = Book.Title;
         StatusPicker.SelectedItem = Book.Status;
+
         CurrentPagesEntry.Text = Book.CurrentPage.ToString();
-        TotalPagesEntry.Text = Book.TotalPages.ToString();
+
+        TotalPagesLabel.Text = "Total Pages: " +Book.TotalPages;
+
         RatingStepper.Value = Book.Rating;
         RatingLabel.Text = Book.Rating.ToString();
         ReviewEditor.Text = Book.Review;
+
         MessageLabel.Text = "";
-        StatusPicker.SelectedItem = Book.Status;
 
         UpdateFields();
     }
@@ -46,11 +49,14 @@ public partial class LibraryEditPage : ContentPage
 
         //tryparse to check the text is a whole number
         if (!int.TryParse(CurrentPagesEntry.Text, out int currentPage)
-            || !int.TryParse(TotalPagesEntry.Text, out int totalpages))
+            || !int.TryParse(TotalPagesLabel.Text, out int totalpages))
         {
             MessageLabel.Text = "Pages must be a whole number";
             return;
         }
+
+        //get total pages from the book
+        int totalPages = Book.TotalPages;
 
         //pages cannot be negative
         if (currentPage < 0 || totalpages < 0)
@@ -97,7 +103,7 @@ public partial class LibraryEditPage : ContentPage
         //same object as in app.library
         Book.Status = status;
         Book.CurrentPage = currentPage;
-        Book.TotalPages = totalpages;
+       // Book.TotalPages = totalpages;
         
 
         //ratinf and review only count when the book is completed
@@ -113,13 +119,10 @@ public partial class LibraryEditPage : ContentPage
         }
 
 
-
-        //go back to the library tab
-        await Shell.Current.GoToAsync("..");
         //save the whole library to the Json File
         await App.SaveLibraryAsync();
-
-
+        //go back to the library tab
+        await Shell.Current.GoToAsync("..");
 
     }
 
@@ -136,48 +139,77 @@ public partial class LibraryEditPage : ContentPage
     //runs when the user picks differetn status
     private void StatusPicker_SelectedIndexChanged(object sender, EventArgs e)
     {
-        UpdateFields();
-    }
-
-    private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        //if book is completed the pages ready equals the total pages
+        //get the selected status
         string status = StatusPicker.SelectedItem?.ToString() ?? "";
-        if (status == "Completed") {
-            CurrentPagesEntry.Text = TotalPagesEntry.Text;
+
+        //if the book is no longer completed clear rating and review
+        if (status != "Completed")
+        {
+            RatingLabel.Text = "0";
+            RatingStepper.Value = 0;
+            ReviewEditor.Text = "";
 
         }
 
+
+        //update the fields
+        UpdateFields();
     }
+
+   // private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
+ //   {
+        //if book is completed the pages ready equals the total pages
+    //    string status = StatusPicker.SelectedItem?.ToString() ?? "";
+    //    if (status == "Completed") {
+    //        CurrentPagesEntry.Text = TotalPagesLabel.Text;
+
+    //    }
+
+    //}
 
     //locks or unlocks the fields depending on the chosen status
     private void UpdateFields() {
         //the ? avoids a crahs if nothins is selected yet
         string status = StatusPicker.SelectedItem?.ToString() ??"";
 
-        bool reading = status == "Current Reading";
+        bool reading = status == "Currently Reading";
         bool completed = status == "Completed";
 
         //current page is only editable while reading
         CurrentPagesEntry.IsEnabled = reading;
 
         //total pages needed while reading and when completed
-        TotalPagesEntry.IsEnabled = reading || completed;
+       // TotalPagesEntry.IsEnabled = reading || completed;
 
-        //rating and reviews after book is completed
+        //rating and reviews when book is completed
         RatingStepper.IsEnabled = completed;
         ReviewEditor.IsEnabled = completed;
 
-        //completed means every page is read
-        //current = total
-        if (completed) {
-            CurrentPagesEntry.Text = TotalPagesEntry.Text;
+        //completed means every page has been read
+        if (completed && Book !=null) {
+            CurrentPagesEntry.Text = Book.TotalPages.ToString();
         }
-
-
+        //want to read means no pages has been read
+        if (status == "Want to Read")
+        {
+            CurrentPagesEntry.Text = "0";
+        }
     }
 
-    
+    private async void RemoveButton_Clicked(object sender, EventArgs e)
+    {
+        if (Book == null) {
+            return;
+        }
 
+        //remove the book from the shared library list
+        App.Library.Remove(Book);
 
+        //save the update library
+        await App.SaveLibraryAsync();
+
+        //return to the library page
+        await Shell.Current.GoToAsync("..");
+
+    }
 }

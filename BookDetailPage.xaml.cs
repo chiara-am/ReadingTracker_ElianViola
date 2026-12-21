@@ -35,6 +35,7 @@ public partial class BookDetailPage : ContentPage
 		EditionsLabel.Text = "Editions: " + Book.EditionCount;
 
 
+
 		//show the big cover
 		CoverImage.Source = Book.CoverUrl;
 
@@ -72,7 +73,8 @@ public partial class BookDetailPage : ContentPage
 			Title = Book.Title,
 			AuthorLabel = Book.AuthorText,
 			FirstPublishYear = Book.FirstPublishYear,
-			CoverId = Book.CoverId
+			CoverId = Book.CoverId,
+			TotalPages= Book.TotalPages
 		};
 
 		//Add the copy to the shared list

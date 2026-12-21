@@ -7,6 +7,7 @@
         <VerticalStackLayout
             Padding="20"
             Spacing="10">
+            
             <!--show book title -->
             <Label 
                 x:Name="TitleLabel"
@@ -16,6 +17,7 @@
             
             <!--reading status-->
             <Label Text="Status" FontAttributes="Bold"/>
+            
             <Picker 
                 x:Name="StatusPicker"
                 Title="Choose a status"
@@ -33,15 +35,18 @@
             <Entry
                 x:Name="CurrentPagesEntry"
                 Keyboard="Numeric"
-                Placeholder="Current Page"/>
+                Placeholder="Enter Current Page"/>
 
-            <Label Text="Total Pages" 
-                    FontAttributes="Bold"/>
-            <Entry 
+            <!-- total pages: display only-->
+            <Label 
+                x:Name="TotalPagesLabel"
+                FontAttributes="Bold"/>
+            
+            <!--  <Entry 
                 x:Name="TotalPagesEntry"
                 Keyboard="Numeric"
                 Placeholder="Total Pages"
-                TextChanged="TotalPagesEntry_TextChanged"/>
+                TextChanged="TotalPagesEntry_TextChanged"/> -->
 
             <!-- rating from 0 to 5-->
             <Label Text="Rating (0 to 5)"
@@ -71,11 +76,22 @@
                 TextColor="Red"/>
 
             <HorizontalStackLayout Spacing="10">
-                <Button Text="Save" 
-                        Clicked="SaveButton_Clicked"/>
-                <Button Text="Cancel" 
-                     Clicked="CancelButton_Clicked"/>
+                <Button
+                    x:Name="SaveButton"
+                    Text="Save" 
+                    Clicked="SaveButton_Clicked"/>
+                <Button 
+                    x:Name="CancelButton"
+                    Text="Cancel" 
+                    Clicked="CancelButton_Clicked"/>
+
             </HorizontalStackLayout>
+
+            <Button 
+                  x:Name="RemoveButton"
+                  Text="Remove from Library"
+                  Clicked="RemoveButton_Clicked" />
+            
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
