@@ -30,7 +30,7 @@ public partial class LibraryEditPage : ContentPage
 
         CurrentPagesEntry.Text = Book.CurrentPage.ToString();
 
-        TotalPagesLabel.Text = "Total Pages: " +Book.TotalPages;
+        TotalPagesLabel.Text = Book.TotalPages.ToString();
 
         RatingStepper.Value = Book.Rating;
         RatingLabel.Text = Book.Rating.ToString();
@@ -105,7 +105,7 @@ public partial class LibraryEditPage : ContentPage
         //same object as in app.library
         Book.Status = status;
         Book.CurrentPage = currentPage;
-       // Book.TotalPages = totalpages;
+       Book.TotalPages = totalpages;
         
 
         //ratinf and review only count when the book is completed
@@ -158,16 +158,6 @@ public partial class LibraryEditPage : ContentPage
         UpdateFields();
     }
 
-   // private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
- //   {
-        //if book is completed the pages ready equals the total pages
-    //    string status = StatusPicker.SelectedItem?.ToString() ?? "";
-    //    if (status == "Completed") {
-    //        CurrentPagesEntry.Text = TotalPagesLabel.Text;
-
-    //    }
-
-    //}
 
     //locks or unlocks the fields depending on the chosen status
     private void UpdateFields() {
@@ -181,15 +171,15 @@ public partial class LibraryEditPage : ContentPage
         CurrentPagesEntry.IsEnabled = reading;
 
         //total pages needed while reading and when completed
-       // TotalPagesEntry.IsEnabled = reading || completed;
+        TotalPagesEntry.IsEnabled = reading || completed;
 
         //rating and reviews when book is completed
         RatingStepper.IsEnabled = completed;
         ReviewEditor.IsEnabled = completed;
 
         //completed means every page has been read
-        if (completed && Book !=null) {
-            CurrentPagesEntry.Text = Book.TotalPages.ToString();
+        if (completed) {
+            CurrentPagesEntry.Text = TotalPagesEntry.Text;
         }
         //want to read means no pages has been read
         if (status == "Want to Read")
@@ -215,7 +205,7 @@ public partial class LibraryEditPage : ContentPage
 
     }
 
-    private async Task ChangeCover_Clicked(object sender, EventArgs e)
+    private async void ChangeCoverButton_Clicked(object sender, EventArgs e)
     {
         if (Book == null)
         {
@@ -267,6 +257,53 @@ public partial class LibraryEditPage : ContentPage
         catch (Exception)
         {
             MessageLabel.Text = "Could not load the image";
+        }
+    }
+
+    private async void ResetCoverButton_Clicked(object sender, EventArgs e)
+    {
+        if (Book == null)
+        {
+            return;
+        }
+
+        //nothing to reset if np custom cover was chosen
+        if (Book.CustomCover == "")
+        {
+            MessageLabel.Text = "This book already uses the original cover";
+            return;
+        }
+        try
+        {
+            //delete the picked image from the app folder
+            string path = Path.Combine(FileSystem.AppDataDirectory, Book.CustomCover);
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+        }
+        catch (Exception)
+        { 
+            //if the file cannot be deleted we still go back to the original
+        }
+
+        //forget the customer cover save and show the open library one
+        Book.CustomCover = "";
+        await App.SaveLibraryAsync();
+
+        MessageLabel.Text = "";
+        CoverImage.Source = Book.CoverUrl;
+
+
+    }
+
+    private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        //if book is completed the current page equals the total pages
+        string status = StatusPicker.SelectedItem?.ToString() ?? "";
+        if (status == "Completed")
+        {
+            CurrentPagesEntry.Text = TotalPagesEntry.Text;
         }
     }
 }

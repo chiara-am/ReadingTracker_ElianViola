@@ -3,105 +3,175 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_ElianViola.LibraryEditPage"
              Title="Edit Book">
+
     <ScrollView>
         <VerticalStackLayout
             Padding="20"
             Spacing="10">
-            
+
             <!--the cover the user can change it-->
             <Image 
                 x:Name="CoverImage"
-                HeightRequest="150"
-                Aspect="AspectFill"/>
-            <Button 
+                HeightRequest="180"
+                Aspect="AspectFit"/>
+
+            <Grid ColumnDefinitions="*,*" 
+                  ColumnSpacing="10">
+
+                <!--change book cover -->
+                <Button 
                 x:Name="ChangeCover"
                 Text="Change Cover"
-                Clicked="ChangeCover_Clicked"/>
+                Clicked="ChangeCoverButton_Clicked"
+                 Grid.Column="0"/>
+
+                <Button 
+                 x:Name="ResetCoverButton"
+                 Text= "Use Original Cover"
+                 Clicked= "ResetCoverButton_Clicked"
+                 Grid.Column="1"/>
+            </Grid>
 
             <!--show book title -->
             <Label 
-                x:Name="TitleLabel"
-                FontSize="Large"
-                FontAttributes="Bold"
-                HorizontalOptions="Center" />
-            
-            <!--reading status-->
-            <Label Text="Status" FontAttributes="Bold"/>
-            
-            <Picker 
-                x:Name="StatusPicker"
-                Title="Choose a status"
-                SelectedIndexChanged="StatusPicker_SelectedIndexChanged">
-                <Picker.Items>
-                    <x:String>Want to Read</x:String>
-                    <x:String>Currently Reading</x:String>
-                    <x:String>Completed</x:String>
-                </Picker.Items>
-            </Picker>
-                
-            <!-- progress: current page and total pages-->
-            <Label Text="Current Page"
-                   FontAttributes="Bold"/>
-            <Entry
-                x:Name="CurrentPagesEntry"
-                Keyboard="Numeric"
-                Placeholder="Enter Current Page"/>
+               x:Name="TitleLabel"
+               FontSize="Large"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
 
-            <!-- total pages: display only-->
-            <Label 
-                x:Name="TotalPagesLabel"
-                FontAttributes="Bold"/>
-            
-            <!--  <Entry 
-                x:Name="TotalPagesEntry"
-                Keyboard="Numeric"
-                Placeholder="Total Pages"
-                TextChanged="TotalPagesEntry_TextChanged"/> -->
+            <!-- reading information-->
 
-            <!-- rating from 0 to 5-->
-            <Label Text="Rating (0 to 5)"
+            <Border
+                BackgroundColor="{StaticResource CardColor}"
+                StrokeThickness="0"
+                Padding="15">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <!--reading status-->
+                    <Label Text="Status"
+                       FontAttributes="Bold"/>
+
+                    <Picker 
+                    x:Name="StatusPicker"
+                    Title="Choose a status"
+                    SelectedIndexChanged="StatusPicker_SelectedIndexChanged">
+
+                        <Picker.Items>
+                            <x:String>Want to Read</x:String>
+                            <x:String>Currently Reading</x:String>
+                            <x:String>Completed</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                        <VerticalStackLayout Grid.Column="0">
+
+                            <!-- progress: current page and total pages-->
+                            <Label Text="Current Page"
+                              FontAttributes="Bold"/>
+
+                            <Entry
+                           x:Name="CurrentPagesEntry"
+                           Keyboard="Numeric"
+                           Placeholder="Enter Current Page"/>
+
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+
+                            <!-- total pages: display only-->
+                            <Label 
+                             x:Name="TotalPagesLabel"
+                             Text="Total Pages"
+                             FontAttributes="Bold"/>
+
+                            <Entry
+                                    x:Name="TotalPagesEntry"
+                                    Keyboard="Numeric"
+                                    TextChanged="TotalPagesEntry_TextChanged"/>
+
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                BackgroundColor="{StaticResource CardColor}"
+                StrokeThickness="0"
+                Padding="15">
+
+                <Border.StrokeShape>
+                    <RoundRectangle 
+                        CornerRadius="12"/>
+
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="8">
+
+                    <!-- rating from 0 to 5-->
+                    <Label Text="Rating (0 to 5)"
                    FontAttributes="Bold" />
-            <Stepper
+
+                    <HorizontalStackLayout Spacing="15">
+
+                        <Stepper
                 x:Name="RatingStepper"
                 Minimum="0"
                 Maximum="5"
                 Increment="1"
                 ValueChanged="RatingStepper_ValueChanged" />
-            
-            <Label x:Name="RatingLabel" 
-                   Text="0"/>
-            
-            <!-- review text -->
-            <Label 
+
+                        <Label x:Name="RatingLabel" 
+                   Text="0"
+                   FontSize="Large"
+                   VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+
+                    <!-- review text -->
+                    <Label 
                 Text="Review"
                 FontAttributes="Bold"/>
-            <Editor
+
+                    <Editor
                 x:Name="ReviewEditor"
                 Placeholder="Write your review"
                 HeightRequest="120"/>
-            
+                </VerticalStackLayout>
+            </Border>
+
             <!--error message if something is wrong-->
             <Label
                 x:Name="MessageLabel"
                 TextColor="Red"/>
 
-            <HorizontalStackLayout Spacing="10">
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="10">
+
                 <Button
+                    Grid.Column="0"
                     x:Name="SaveButton"
                     Text="Save" 
                     Clicked="SaveButton_Clicked"/>
                 <Button 
+                    Grid.Column="1"
                     x:Name="CancelButton"
                     Text="Cancel" 
                     Clicked="CancelButton_Clicked"/>
 
-            </HorizontalStackLayout>
+            </Grid>
 
             <Button 
                   x:Name="RemoveButton"
                   Text="Remove from Library"
                   Clicked="RemoveButton_Clicked" />
-            
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

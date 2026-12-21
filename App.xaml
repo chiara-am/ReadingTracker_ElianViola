@@ -9,6 +9,21 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!--app colors-->
+            <Color x:Key="PrimaryColor">#f4acb7</Color>
+            <Color x:Key="DangerColor">#9d8189</Color>
+            <Color x:Key="CardColor">#ffe5d9</Color>
+
+            <!-- every button colors-->
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor"
+                  Value="{StaticResource PrimaryColor}"/>
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+
+            
+            
         </ResourceDictionary>
     </Application.Resources>
 </Application>
