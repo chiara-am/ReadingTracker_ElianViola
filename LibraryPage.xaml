@@ -5,24 +5,31 @@
              Title="LibraryPage">
 
 
-    <VerticalStackLayout Padding="20">
+    <Grid 
+        Padding="20"
+        RowDefinitions="Auto,Auto,Auto,Auto,*"
+        RowSpacing="10">
+        
         <!-- heading -->
         <Label 
             Text="Your Library"
             FontSize="24"
-            HorizontalOptions="Center" />
+            HorizontalOptions="Center"
+            Grid.Row="0"/>
         
         <!-- search the library by title-->
         <Entry 
             x:Name="LibrarySearchEntry"
             Placeholder="Search your library"
-            TextChanged="LibrarySearchEntry_TextChanged" />
+            TextChanged="LibrarySearchEntry_TextChanged" 
+            Grid.Row="1"/>
         
         <!--filter  by status-->
         <Picker 
             x:Name="FilterPicker"
             Title="Filter by status"
-            SelectedIndexChanged="FilterPickerOptions_SelectedIndexChanged">
+            SelectedIndexChanged="FilterPickerOptions_SelectedIndexChanged"
+            Grid.Row="2">
             <Picker.Items>
                 <x:String>All</x:String>
                 <x:String>Want to Read</x:String>
@@ -34,7 +41,8 @@
         <!-- display all books saved in the library -->
         <CollectionView x:Name="LibraryCollection"
                         SelectionMode="Single"
-                        SelectionChanged="LibraryCollection_SelectionChanged">
+                        SelectionChanged="LibraryCollection_SelectionChanged"
+                        Grid.Row="3">
 
             <!-- message displayed when there are no books -->
             <CollectionView.EmptyView>
@@ -96,6 +104,6 @@
 
         </CollectionView>
 
-    </VerticalStackLayout>
+    </Grid>
 
 </ContentPage>
