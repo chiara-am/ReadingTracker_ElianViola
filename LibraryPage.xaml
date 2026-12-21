@@ -31,18 +31,6 @@
             </Picker.Items>
         </Picker>
 
-        <!-- choose how to sort-->
-        <Picker 
-            x:Name="SortPicker"
-            Title="Sort by"
-            SelectedIndexChanged="FilterPickerOptions_SelectedIndexChanged">
-            <Picker.Items>
-                <x:String>Title</x:String>
-                <x:String>Ratings</x:String>
-                <x:String>Year</x:String>
-            </Picker.Items>
-        </Picker>
-
         <!-- display all books saved in the library -->
         <CollectionView x:Name="LibraryCollection"
                         SelectionMode="Single"

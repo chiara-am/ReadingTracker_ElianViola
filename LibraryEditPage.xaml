@@ -22,7 +22,7 @@
                 SelectedIndexChanged="StatusPicker_SelectedIndexChanged">
                 <Picker.Items>
                     <x:String>Want to Read</x:String>
-                    <x:String>Currenty Reading</x:String>
+                    <x:String>Currently Reading</x:String>
                     <x:String>Completed</x:String>
                 </Picker.Items>
             </Picker>

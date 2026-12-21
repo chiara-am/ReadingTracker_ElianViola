@@ -25,11 +25,6 @@ public partial class LibraryPage : ContentPage
             FilterPicker.SelectedIndex = 0;
         }
 
-        if (SortPicker.SelectedIndex < 0)
-        {
-            SortPicker.SelectedIndex = 0;
-        }
-
         RefreshList();
     }
 
@@ -37,7 +32,6 @@ public partial class LibraryPage : ContentPage
     {
         string search = (LibrarySearchEntry.Text ?? "").Trim().ToLower();
         string filter = FilterPicker.SelectedItem?.ToString() ?? "All";
-        string sort = SortPicker.SelectedItem?.ToString() ?? "Title";
 
         //a new list so app itself is never changed
         List<LibraryBook> shown = new List<LibraryBook>();
@@ -57,17 +51,6 @@ public partial class LibraryPage : ContentPage
             shown.Add(book);
 
 
-        }
-
-        //sprt the new list
-        if (sort == "Title") {
-            shown = shown.OrderBy(b => b.Title).ToList();
-        } else if (sort == "Ratings") {
-            shown = shown.OrderByDescending(b => b.Rating).ToList();
-        }
-        else if (sort == "Year")
-        {
-            shown = shown.OrderBy(b => b.FirstPublishYear).ToList();
         }
 
         LibraryCollection.ItemsSource = shown;
