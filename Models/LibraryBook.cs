@@ -15,11 +15,26 @@ namespace ReadingTracker_ElianViola.Models
         public int FirstPublishYear { get; set; }
         public int CoverId { get; set; }
 
+        //file name of a cover the user picked. empty if none
+        public string CustomCover { get; set; } = "";
+
         //builds the cover picture address form the cover number
-        public string CoverUrl
+        
+        [JsonIgnore]
+       public string CoverUrl
         {
             get
             {
+                //the user picked their own cover, so it uses that file
+                if (CustomCover != "")
+                {
+                    string path = Path.Combine(FileSystem.AppDataDirectory, CustomCover);
+                    if (File.Exists(path))
+                    {
+                        return path;
+                    }
+                }
+
 
                 //If no cover avialable, show placeholder
                 if (CoverId == 0)

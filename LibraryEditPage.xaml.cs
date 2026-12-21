@@ -1,4 +1,5 @@
 using ReadingTracker_ElianViola.Models;
+using System.IO.Pipelines;
 
 namespace ReadingTracker_ElianViola;
 
@@ -24,6 +25,7 @@ public partial class LibraryEditPage : ContentPage
 
         //fill the fields with the book information
         TitleLabel.Text = Book.Title;
+        CoverImage.Source = Book.CoverUrl;
         StatusPicker.SelectedItem = Book.Status;
 
         CurrentPagesEntry.Text = Book.CurrentPage.ToString();
@@ -211,5 +213,60 @@ public partial class LibraryEditPage : ContentPage
         //return to the library page
         await Shell.Current.GoToAsync("..");
 
+    }
+
+    private async Task ChangeCover_Clicked(object sender, EventArgs e)
+    {
+        if (Book == null)
+        {
+            return;
+        }
+
+        try
+        {
+            //only show image files
+            PickOptions options = new()
+            {
+                PickerTitle = "Please select a cover image",
+                FileTypes = FilePickerFileType.Images
+            };
+
+            FileResult? result = await FilePicker.Default.PickAsync(options);
+
+            //the user cancelled
+            if (result == null)
+            {
+                return;
+            }
+
+            //check the extension
+            string name = result.FileName.ToLower();
+            if (!name.EndsWith(".jpg") && !name.EndsWith(".jpeg")
+                 && !name.EndsWith(".png")){
+
+                MessageLabel.Text = "Please choose a jpg or png image";
+                return;
+            
+            }
+            //copy the file into the app own folder one file per book
+            string safeKey = Book.Key.Replace("/","_");
+            string fileName = "cover" + safeKey + Path.GetExtension(result.FileName);
+            string path = Path.Combine(FileSystem.AppDataDirectory, fileName);
+
+            using Stream input = await result.OpenReadAsync();
+            using FileStream output = File.Create(path);
+            await input.CopyToAsync(output);
+
+            //remember the file name on the book and save the library
+            Book.CustomCover = fileName;
+            await App.SaveLibraryAsync();
+
+            MessageLabel.Text = "";
+            CoverImage.Source = Book.CoverUrl;
+        }
+        catch (Exception)
+        {
+            MessageLabel.Text = "Could not load the image";
+        }
     }
 }

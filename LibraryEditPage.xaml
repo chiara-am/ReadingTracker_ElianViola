@@ -8,6 +8,16 @@
             Padding="20"
             Spacing="10">
             
+            <!--the cover the user can change it-->
+            <Image 
+                x:Name="CoverImage"
+                HeightRequest="150"
+                Aspect="AspectFill"/>
+            <Button 
+                x:Name="ChangeCover"
+                Text="Change Cover"
+                Clicked="ChangeCover_Clicked"/>
+
             <!--show book title -->
             <Label 
                 x:Name="TitleLabel"
