@@ -19,13 +19,22 @@
         Route="Library"
         ContentTemplate="{DataTemplate local:LibraryPage}"/>
 
-        <!-- Tab3: the review page
+        <!-- Tab3: the review page : for testing only
         <ShellContent
          Title="Edit"
          Route="Edit"
          ContentTemplate="{DataTemplate local:LibraryEditPage}"/>-->
-        
 
+        <!-- Tab3: the review page : for testing only -->
+        <ShellContent
+        Title="Statistics"
+         Route="Stats"
+        ContentTemplate="{DataTemplate local:StatsPage}"/>
+
+
+        
+        
+        
     </TabBar>
 
 </Shell>
