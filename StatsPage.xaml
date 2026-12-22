@@ -66,6 +66,15 @@
             <Label 
                 x:Name="AverageLabel"/>
 
+            <BoxView HeightRequest="1" Color="Gray"/>
+            <Label Text="Completed per Month"
+                   FontAttributes="Bold" />
+
+            <Label 
+                x:Name="MonthlyLabel"/>
+            <Label
+                x:Name="AuthorStatsLabel"/>
+            
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

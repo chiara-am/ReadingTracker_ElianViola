@@ -18,6 +18,11 @@ namespace ReadingTracker_ElianViola.Models
         //file name of a cover the user picked. empty if none
         public string CustomCover { get; set; } = "";
 
+        //motnh the book was completed (like 202-12) empty if not completed
+        public string CompleteMonth { get; set; } = "";
+
+
+
         //builds the cover picture address form the cover number
         
         [JsonIgnore]

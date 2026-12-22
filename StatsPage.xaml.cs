@@ -75,6 +75,63 @@ public partial class StatsPage : ContentPage
         }
 
 
+        //count completed books per month
+        Dictionary<string, int> months = new Dictionary<string, int>();
+        Dictionary<string, int> authors = new Dictionary<string, int>();
+
+        foreach(LibraryBook book in App.Library)
+        {
+            if (book.Status != "Completed") 
+            {
+                continue;
+            }
+
+            //motnh count
+            if (book.CompleteMonth != "")
+            { 
+                if(months.ContainsKey(book.CompleteMonth))
+                {
+                    months[book.CompleteMonth]++;
+                }
+                else
+                {
+                    months[book.CompleteMonth] = 1;
+                }
+            }
+
+            //author count
+            if (authors.ContainsKey(book.AuthorLabel))
+            {
+                authors[book.AuthorLabel]++;
+            }
+            else
+            {
+                authors[book.AuthorLabel] = 1;
+            }
+        }
+
+
+        //build the text one line per month
+        string monthText = "";
+        foreach(string month in months.Keys.OrderBy(m => m))
+        {
+            monthText += month + ":" + months[month] + "book(s)\n";
+        }
+
+        MonthlyLabel.Text = monthText == "" ? "No completed books yet" : monthText.TrimEnd();
+
+        //most read author
+        if (authors.Count > 0)
+        {
+
+            string top = authors.OrderByDescending(a => a.Value).First().Key;
+            AuthorStatsLabel.Text = "Most read author: " + top;
+        }
+        else
+        {
+            AuthorStatsLabel.Text = "Most read author: none yet";
+        }
+
     }
     private void SaveGoalButton_Clicked(object sender, EventArgs e)
     {

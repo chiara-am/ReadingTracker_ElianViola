@@ -50,19 +50,21 @@ public partial class LibraryEditPage : ContentPage
             return;
         }
 
+        
+
         //tryparse to check the text is a whole number
-        if (!int.TryParse(CurrentPagesEntry.Text, out int currentPage))
-        //|| !int.TryParse(TotalPagesLabel.Text, out int totalpages))
+        if (!int.TryParse(CurrentPagesEntry.Text, out int currentPage)
+        || !int.TryParse(TotalPagesLabel.Text, out int totalpages))
         {
             MessageLabel.Text = "Pages must be a whole number";
             return;
         }
 
         //get total pages from the book
-        int totalpages = Book.TotalPages;
+        //int totalpages = Book.TotalPages;
 
         //pages cannot be negative
-        if (currentPage < 0) //|| totalpages < 0)
+        if (currentPage < 0 || totalpages < 0)
         {
             MessageLabel.Text = "Pages cannot be negative";
             return;
@@ -94,34 +96,39 @@ public partial class LibraryEditPage : ContentPage
         }
         else if (status == "Completed")
         {
-            //it need the total pages to know if the book is finished
-            if (totalpages == 0)
+            //we need the total pages to know the book is finished
+            if(totalpages == 0)
             {
-                MessageLabel.Text = "Total pages are not available for this book";
+
+                MessageLabel.Text = "Please enter the total pages";
                 return;
             }
-
-            //completed means everey page is read
+            //completed meand everey page is read
             currentPage = totalpages;
         }
-
+           
         //everything is valid so update the book
         //same object as in app.library
         Book.Status = status;
         Book.CurrentPage = currentPage;
-        //Book.TotalPages = totalpages;
-
+        Book.TotalPages = totalpages;
 
         //rating and review only count when the book is completed
         if (status == "Completed")
         {
             Book.Rating = (int)RatingStepper.Value;
             Book.Review = ReviewEditor.Text ?? "";
+            //remember the month it was completed  (the first one only)
+            if (Book.CompleteMonth == "")
+            {
+                Book.CompleteMonth = DateTime.Now.ToString("yyyy-MM");
+            }
         }
         else
         {
             Book.Rating = 0;
             Book.Review = "";
+            Book.CompleteMonth = "";
 
         }
 
