@@ -44,25 +44,43 @@ namespace ReadingTracker_ElianViola
             {
 
                 //send request with the shared http client
-                using var response = await App.Http.GetAsync(url); //using cleans the response when done
+                // using var response = await App.Http.GetAsync(url); //using cleans the response when done
+
+                //if this search was done before, use the saves file
+                string cachePath = GetCachePath(searchText);
+                String json = "";
 
                 //chech the request worked
-                if (!response.IsSuccessStatusCode)
+                //  if (!response.IsSuccessStatusCode)
+                if (File.Exists(cachePath))
                 {
-
-                    ErrorLabel.Text = "Could not reach Open Libary. Try Again";
-                    return;
+                    json = await File.ReadAllTextAsync(cachePath);
                 }
 
-                //read the reply as text
-                string json = await response.Content.ReadAsStringAsync();
+                if (json == "")
+                {
+
+                    using var response = await App.Http.GetAsync(url);
+
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        ErrorLabel.Text = "Could not reach Open Libary. Try Again";
+                        return;
+                    }
+
+                    //read the reply as text
+                    json = await response.Content.ReadAsStringAsync();
+
+                    //save a copy do the search can be reused
+                    await File.WriteAllTextAsync(cachePath, json);
+                }
 
                 //turn json text into a search response object(deserialize)
                 SearchResponse? data = JsonSerializer.Deserialize<SearchResponse>(json);
 
                 //check if we really got response back
-                if(data==null || data.Books.Count==0)
-                {
+               if(data==null || data.Books.Count==0)
+               {
 
                     ErrorLabel.Text = "No books found";
                     return;
@@ -83,7 +101,8 @@ namespace ReadingTracker_ElianViola
                 ErrorLabel.Text = "Something went wrong";
 
             }
-            finally {
+            finally 
+            {
                 //finally always runs so the buttion will always come back
                 SearchButton.IsEnabled = true;
             }
@@ -121,20 +140,25 @@ namespace ReadingTracker_ElianViola
             ResultView.SelectedItem = null;
 
         }
+
+        //builds the cache file path for a search text
+        private string GetCachePath( string searchText) {
+
+            //keep only letters and digits so the file name is safe
+            string safe =  "";
+            foreach (char c in searchText.ToLower()) {
+                if (char.IsLetterOrDigit(c))
+                {
+                    safe += c;
+                }
+            }
+            return Path.Combine(FileSystem.Current.AppDataDirectory, "search_" + safe + ".json");
+        }
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
+
+
+
     }
 }
