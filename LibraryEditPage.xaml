@@ -20,16 +20,18 @@
 
                 <!--change book cover -->
                 <Button 
-                x:Name="ChangeCover"
-                Text="Change Cover"
-                Clicked="ChangeCoverButton_Clicked"
-                 Grid.Column="0"/>
+                 x:Name="ChangeCover"
+                 Text="Change Cover"
+                 Clicked="ChangeCoverButton_Clicked"
+                 Grid.Column="0"
+                 CornerRadius="12"/>
 
                 <Button 
                  x:Name="ResetCoverButton"
                  Text= "Use Original Cover"
                  Clicked= "ResetCoverButton_Clicked"
-                 Grid.Column="1"/>
+                 Grid.Column="1"
+                 CornerRadius="12"/>
             </Grid>
 
             <!--show book title -->
@@ -37,23 +39,19 @@
                x:Name="TitleLabel"
                FontSize="Large"
                FontAttributes="Bold"
-               HorizontalOptions="Center" />
+               HorizontalOptions="Center"/>
 
             <!-- reading information-->
-
             <Border
-                BackgroundColor="{StaticResource CardColor}"
-                StrokeThickness="0"
-                Padding="15">
+                StrokeThickness="1"
+                Padding="15"
+                StrokeShape="RoundRectangle 15">
 
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="12"/>
-                </Border.StrokeShape>
-
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="10">
 
                     <!--reading status-->
-                    <Label Text="Status"
+                    <Label 
+                       Text="Status"
                        FontAttributes="Bold"/>
 
                     <Picker 
@@ -71,19 +69,19 @@
                     <Grid ColumnDefinitions="*,*"
                       ColumnSpacing="10">
 
-                        <VerticalStackLayout Grid.Column="0">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
 
                             <!-- progress: current page and total pages-->
                             <Label Text="Current Page"
                               FontAttributes="Bold"/>
-
+                            
                             <Entry
                            x:Name="CurrentPagesEntry"
                            Keyboard="Numeric"
                            Placeholder="Enter Current Page"/>
 
                         </VerticalStackLayout>
-                        <VerticalStackLayout Grid.Column="1">
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
 
                             <!-- total pages: display only-->
                             <Label 
@@ -102,47 +100,44 @@
             </Border>
 
             <Border
-                BackgroundColor="{StaticResource CardColor}"
-                StrokeThickness="0"
-                Padding="15">
+                StrokeThickness="1"
+                Padding="15" 
+                StrokeShape="RoundRectangle 15">
 
-                <Border.StrokeShape>
-                    <RoundRectangle 
-                        CornerRadius="12"/>
-
-                </Border.StrokeShape>
-
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="10">
 
                     <!-- rating from 0 to 5-->
-                    <Label Text="Rating (0 to 5)"
-                   FontAttributes="Bold" />
+                    <Label 
+                        Text="Rating (0 to 5)"
+                        FontAttributes="Bold" />
 
                     <HorizontalStackLayout Spacing="15">
 
                         <Stepper
-                x:Name="RatingStepper"
-                Minimum="0"
-                Maximum="5"
-                Increment="1"
-                ValueChanged="RatingStepper_ValueChanged" />
+                          x:Name="RatingStepper"
+                          Minimum="0"
+                          Maximum="5"
+                          Increment="1"
+                          ValueChanged="RatingStepper_ValueChanged" />
 
                         <Label x:Name="RatingLabel" 
-                   Text="0"
-                   FontSize="Large"
-                   VerticalOptions="Center"/>
+                              Text="0"
+                              FontSize="Large"
+                              VerticalOptions="Center"/>
+                   
                     </HorizontalStackLayout>
 
 
                     <!-- review text -->
                     <Label 
-                Text="Review"
-                FontAttributes="Bold"/>
+                      Text="Review"
+                      FontAttributes="Bold"/>
 
                     <Editor
-                x:Name="ReviewEditor"
-                Placeholder="Write your review"
-                HeightRequest="120"/>
+                      x:Name="ReviewEditor"
+                      Placeholder="Write your review"
+                      HeightRequest="120"/>
+             
                 </VerticalStackLayout>
             </Border>
 
@@ -158,19 +153,23 @@
                     Grid.Column="0"
                     x:Name="SaveButton"
                     Text="Save" 
-                    Clicked="SaveButton_Clicked"/>
+                    Clicked="SaveButton_Clicked"
+                    CornerRadius="12"/>
+               
                 <Button 
                     Grid.Column="1"
                     x:Name="CancelButton"
                     Text="Cancel" 
-                    Clicked="CancelButton_Clicked"/>
+                    Clicked="CancelButton_Clicked"
+                    CornerRadius="12"/>
 
             </Grid>
 
             <Button 
                   x:Name="RemoveButton"
                   Text="Remove from Library"
-                  Clicked="RemoveButton_Clicked" />
+                  Clicked="RemoveButton_Clicked" 
+                  CornerRadius="12"/>
 
         </VerticalStackLayout>
     </ScrollView>

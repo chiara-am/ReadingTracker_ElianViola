@@ -8,6 +8,7 @@
         <x:Double 
          x:Key="CoverHeight">120
         </x:Double>
+        
     </ContentPage.Resources>
 
 
@@ -19,7 +20,8 @@
         <!-- heading -->
         <Label 
             Text="Your Library"
-            FontSize="24"
+            FontSize="26"
+            FontAttributes="Bold"
             HorizontalOptions="Center"
             Grid.Row="0"/>
 
@@ -58,6 +60,7 @@
                  Text="Your library is empty"
                  HorizontalOptions="Center"
                  VerticalOptions="Center"/>
+          
             </CollectionView.EmptyView>
 
             <!-- decides how each book will look -->
@@ -65,14 +68,11 @@
                 <DataTemplate>
 
                     <Border
-                        BackgroundColor="{StaticResource CardColor}"
-                        StrokeThickness="0"
+                        StrokeThickness="1"
                         Padding="12"
-                        Margin="0.5">
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="12"/>
-                        </Border.StrokeShape>
+                        Margin="0.5"
+                        StrokeShape="RoundRectangle 12">
+                       
 
                         <!-- place the cover and book details next to each other -->
                         <HorizontalStackLayout Spacing="15">
@@ -86,40 +86,38 @@
 
                             <!-- display the book information -->
                             <VerticalStackLayout 
-                            VerticalOptions="Center"
-                            Spacing="5">
+                              VerticalOptions="Center"
+                              Spacing="5">
 
                                 <!-- display thr book title -->
-                                <Label Text="{Binding Title}"
-                               FontSize="18"
-                               FontAttributes="Bold"/>
+                                <Label 
+                                    Text="{Binding Title}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"/>
 
                                 <!-- display thr author name -->
                                 <Label
-                               Text="{Binding AuthorLabel}"
-                               FontSize="14"/>
+                                  Text="{Binding AuthorLabel}"
+                                  FontSize="14"/>
 
                                 <!-- display the first publication year -->
                                 <Label
-                              Text="{Binding FirstPublishYear}"
-                              FontSize="12"
-                              TextColor="Gray"/>
+                                  Text="{Binding FirstPublishYear}"
+                                  FontSize="12"/>
 
                                 <!-- display the reading status -->
                                 <Label 
-                                Text="{Binding Status}"
-                                FontSize="12"
-                                TextColor="Grey"/>
+                                   Text="{Binding Status}"
+                                   FontSize="12"/>
 
                                 <!-- display  the progress-->
-                                <Label Text="{Binding ProgressText}"
-                                   FontSize="12"
-                                   TextColor="Grey"/>
+                                <Label
+                                   Text="{Binding ProgressText}"
+                                   FontSize="12"/>
 
                                 <!--display the rating-->
                                 <Label Text="{Binding RatingText}"
-                                   FontSize="12"
-                                   TextColor="Grey"/>
+                                   FontSize="12"/>
 
                             </VerticalStackLayout>
 

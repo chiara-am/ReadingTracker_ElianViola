@@ -11,19 +11,76 @@
             </ResourceDictionary.MergedDictionaries>
 
             <!--app colors-->
-            <Color x:Key="PrimaryColor">#9d8189</Color>
-            <Color x:Key="DangerColor">#da2c38</Color>
-            <Color x:Key="CardColor">#f4acb7</Color>
+
+            <Color x:Key="DangerColor">#DA2C38</Color>
+            
+            <!--theme color light mode-->
+            <Color x:Key="PageBackground">#FFFFFF</Color>
+            <Color x:Key="CardColor">#FFE5D9</Color>
+            <Color x:Key="MainTextColor">#493B40</Color>
+            <Color x:Key="AccentColor">#F4ACB7</Color>
+            <Color x:Key="EntryBackground">#FFF9F6</Color>
+            <Color x:Key="ButtonColor">#9D8189</Color>
+            <Color x:Key="ButtonTextColor">#FFFFFF</Color>
+
 
             <!-- every button colors-->
             <Style TargetType="Button">
                 <Setter Property="BackgroundColor"
-                  Value="{StaticResource PrimaryColor}"/>
-                <Setter Property="CornerRadius" Value="8" />
+                  Value="{DynamicResource ButtonColor}"/>
+                <Setter Property="TextColor" 
+                        Value="{DynamicResource ButtonTextColor}" />
+                <Setter Property="CornerRadius" Value="8"/>
             </Style>
 
-            
-            
+            <!-- default page background-->
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor"
+                  Value="{DynamicResource PageBackground}"/>
+            </Style>
+
+            <!-- all labels-->
+            <Style TargetType="Label">
+                <Setter Property="TextColor"
+                 Value="{DynamicResource MainTextColor}"/>
+            </Style>
+
+
+            <!-- cards-->
+            <Style TargetType="Border">
+                <Setter Property="BackgroundColor"
+                  Value="{DynamicResource CardColor}"/>
+                <Setter Property="Stroke"
+                        Value="{DynamicResource AccentColor}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+            </Style>
+
+            <!-- all text entries-->
+            <Style TargetType="Entry">
+                <Setter Property="BackgroundColor"
+                   Value="{DynamicResource EntryBackground}"/>
+                <Setter Property="TextColor"
+                        Value="{DynamicResource MainTextColor}"/>
+                <Setter Property="PlaceholderColor"
+                        Value="{DynamicResource MainTextColor}"/>
+            </Style>
+
+            <!--all editors -->
+            <Style TargetType="Editor">
+                <Setter Property="BackgroundColor"
+                 Value="{DynamicResource EntryBackground}"/>
+                <Setter Property="TextColor"
+                        Value="{DynamicResource MainTextColor}"/>
+            </Style>
+
+            <!-- pickers-->
+            <Style TargetType="Picker">
+                <Setter Property="BackgroundColor"
+                  Value="{DynamicResource EntryBackground}"/>
+                <Setter Property="TextColor"
+                        Value="{DynamicResource MainTextColor}"/>
+            </Style>
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>

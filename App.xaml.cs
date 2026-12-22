@@ -1,5 +1,7 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Android.Webkit;
+using Microsoft.Extensions.DependencyInjection;
 using ReadingTracker_ElianViola.Models;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 
 namespace ReadingTracker_ElianViola
@@ -24,6 +26,9 @@ namespace ReadingTracker_ElianViola
 
             //Load the saved library when the app starts
             LoadLibrary();
+
+            //apply the saved theme
+            ApplyTheme();
 
 
         }
@@ -94,19 +99,43 @@ namespace ReadingTracker_ElianViola
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
 
-
-            //apply the saved theme when the app starts
-            ApplyTheme();
-
         }
     
         public static void ApplyTheme()
         {
+
             bool dark = Preferences.Default.Get("DarkTheme", false);
 
-            if (Application.Current !=null) {
-                Application.Current.UserAppTheme = dark ? AppTheme.Dark : AppTheme.Light;
+            //set app themme
+            Application.Current!.UserAppTheme = dark
+                ? AppTheme.Dark : AppTheme.Light;
+            
+
+            //dark and white theme has different colors
+            if (dark)
+            {
+                //dark mode colors
+                Application.Current.Resources["PageBackground"] = Colors.Black;
+                Application.Current.Resources["CardColor"] = Color.FromArgb("#403640");
+                Application.Current.Resources["MainTextColor"] = Color.FromArgb("#F7E9E7");
+                Application.Current.Resources["AccentColor"] = Color.FromArgb("#D8A7B3");
+                Application.Current.Resources["EntryBackground"] = Color.FromArgb("#514651");
+                Application.Current.Resources["ButtonTextColor"] = Color.FromArgb("#29252B");
+                 Application.Current.Resources["ButtonColor"] = Color.FromArgb("#C98798");
             }
+            else 
+            {
+                //light mode colors
+                Application.Current.Resources["PageBackground"] = Colors.White;
+                Application.Current.Resources["CardColor"] = Color.FromArgb("#FFE5D9");
+                Application.Current.Resources["MainTextColor"] = Color.FromArgb("#493B40");
+                Application.Current.Resources["AccentColor"] = Color.FromArgb("#F4ACB7");
+                Application.Current.Resources["EntryBackground"] = Color.FromArgb("#FFF9F6");
+                Application.Current.Resources["ButtonColor"] = Color.FromArgb("#9D8189");
+                Application.Current.Resources["ButtonTextColor"] = Colors.White;
+            }
+
+
         }
     
     

@@ -30,7 +30,8 @@
                     x:Name="SearchButton"
                     Grid.Column="1"
                     Text="Search"
-                    Clicked="SearchButton_Clicked"/>
+                    Clicked="SearchButton_Clicked"
+                    />
             </Grid>
 
             <!-- row 1 error message -->
