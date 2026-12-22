@@ -30,7 +30,8 @@ public partial class LibraryEditPage : ContentPage
 
         CurrentPagesEntry.Text = Book.CurrentPage.ToString();
 
-        TotalPagesLabel.Text = Book.TotalPages.ToString();
+        // TotalPagesLabel.Text = Book.TotalPages.ToString();
+        TotalPagesLabel.Text = "Total Pages: " + Book.TotalPages;
 
         RatingStepper.Value = Book.Rating;
         RatingLabel.Text = Book.Rating.ToString();
@@ -50,18 +51,18 @@ public partial class LibraryEditPage : ContentPage
         }
 
         //tryparse to check the text is a whole number
-        if (!int.TryParse(CurrentPagesEntry.Text, out int currentPage)
-            || !int.TryParse(TotalPagesLabel.Text, out int totalpages))
+        if (!int.TryParse(CurrentPagesEntry.Text, out int currentPage))
+        //|| !int.TryParse(TotalPagesLabel.Text, out int totalpages))
         {
             MessageLabel.Text = "Pages must be a whole number";
             return;
         }
 
         //get total pages from the book
-        int totalPages = Book.TotalPages;
+        int totalpages = Book.TotalPages;
 
         //pages cannot be negative
-        if (currentPage < 0 || totalpages < 0)
+        if (currentPage < 0) //|| totalpages < 0)
         {
             MessageLabel.Text = "Pages cannot be negative";
             return;
@@ -83,18 +84,21 @@ public partial class LibraryEditPage : ContentPage
         }
 
         //read choosen status as text
-        string status = StatusPicker.SelectedItem.ToString()?? "Want to Read";
+        string status = StatusPicker.SelectedItem.ToString() ?? "Want to Read";
 
         //apply the rules for each status
-        if (status == "Want to Read") {
+        if (status == "Want to Read")
+        {
             //nothing is read yet
             currentPage = 0;
-        } else if(status== "Completed"){
+        }
+        else if (status == "Completed")
+        {
             //it need the total pages to know if the book is finished
             if (totalpages == 0)
             {
-                MessageLabel.Text = "Please enter the total pages";
-                    return;
+                MessageLabel.Text = "Total pages are not available for this book";
+                return;
             }
 
             //completed means everey page is read
@@ -105,19 +109,20 @@ public partial class LibraryEditPage : ContentPage
         //same object as in app.library
         Book.Status = status;
         Book.CurrentPage = currentPage;
-       Book.TotalPages = totalpages;
-        
+        //Book.TotalPages = totalpages;
 
-        //ratinf and review only count when the book is completed
+
+        //rating and review only count when the book is completed
         if (status == "Completed")
         {
             Book.Rating = (int)RatingStepper.Value;
             Book.Review = ReviewEditor.Text ?? "";
         }
-        else {
+        else
+        {
             Book.Rating = 0;
             Book.Review = "";
-        
+
         }
 
 
@@ -160,9 +165,11 @@ public partial class LibraryEditPage : ContentPage
 
 
     //locks or unlocks the fields depending on the chosen status
-    private void UpdateFields() {
+    private void UpdateFields()
+    {
+
         //the ? avoids a crahs if nothins is selected yet
-        string status = StatusPicker.SelectedItem?.ToString() ??"";
+        string status = StatusPicker.SelectedItem?.ToString() ?? "";
 
         bool reading = status == "Currently Reading";
         bool completed = status == "Completed";
@@ -171,16 +178,18 @@ public partial class LibraryEditPage : ContentPage
         CurrentPagesEntry.IsEnabled = reading;
 
         //total pages needed while reading and when completed
-        TotalPagesEntry.IsEnabled = reading || completed;
+        //  TotalPagesEntry.IsEnabled = reading || completed;
 
         //rating and reviews when book is completed
         RatingStepper.IsEnabled = completed;
         ReviewEditor.IsEnabled = completed;
 
         //completed means every page has been read
-        if (completed) {
-            CurrentPagesEntry.Text = TotalPagesEntry.Text;
+        if (completed && Book != null)
+        {
+            CurrentPagesEntry.Text = Book.TotalPages.ToString();
         }
+
         //want to read means no pages has been read
         if (status == "Want to Read")
         {
@@ -190,7 +199,8 @@ public partial class LibraryEditPage : ContentPage
 
     private async void RemoveButton_Clicked(object sender, EventArgs e)
     {
-        if (Book == null) {
+        if (Book == null)
+        {
             return;
         }
 
@@ -232,14 +242,15 @@ public partial class LibraryEditPage : ContentPage
             //check the extension
             string name = result.FileName.ToLower();
             if (!name.EndsWith(".jpg") && !name.EndsWith(".jpeg")
-                 && !name.EndsWith(".png")){
+                 && !name.EndsWith(".png"))
+            {
 
                 MessageLabel.Text = "Please choose a jpg or png image";
                 return;
-            
+
             }
             //copy the file into the app own folder one file per book
-            string safeKey = Book.Key.Replace("/","_");
+            string safeKey = Book.Key.Replace("/", "_");
             string fileName = "cover" + safeKey + Path.GetExtension(result.FileName);
             string path = Path.Combine(FileSystem.AppDataDirectory, fileName);
 
@@ -283,7 +294,7 @@ public partial class LibraryEditPage : ContentPage
             }
         }
         catch (Exception)
-        { 
+        {
             //if the file cannot be deleted we still go back to the original
         }
 
@@ -297,13 +308,13 @@ public partial class LibraryEditPage : ContentPage
 
     }
 
-    private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        //if book is completed the current page equals the total pages
-        string status = StatusPicker.SelectedItem?.ToString() ?? "";
-        if (status == "Completed")
-        {
-            CurrentPagesEntry.Text = TotalPagesEntry.Text;
-        }
-    }
+    // private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
+    //  {
+    //if book is completed the current page equals the total pages
+    //     string status = StatusPicker.SelectedItem?.ToString() ?? "";
+    //      if (status == "Completed")
+    //     {
+    //        CurrentPagesEntry.Text = TotalPagesEntry.Text;
+    //    }
+    // }
 }

@@ -3,38 +3,40 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker_ElianViola.LibraryPage"
              Title="LibraryPage">
+
     <ContentPage.Resources>
         <x:Double 
-         x:Key="CoverHeight"> 100
+         x:Key="CoverHeight">120
         </x:Double>
     </ContentPage.Resources>
 
 
-            <Grid 
+    <Grid 
         Padding="20"
         RowDefinitions="Auto,Auto,Auto,*"
-        RowSpacing="10">
-        
+        RowSpacing="12">
+
         <!-- heading -->
         <Label 
             Text="Your Library"
             FontSize="24"
             HorizontalOptions="Center"
             Grid.Row="0"/>
-        
+
         <!-- search the library by title-->
         <Entry 
             x:Name="LibrarySearchEntry"
             Placeholder="Search your library"
             TextChanged="LibrarySearchEntry_TextChanged" 
             Grid.Row="1"/>
-        
+
         <!--filter  by status-->
         <Picker 
             x:Name="FilterPicker"
             Title="Filter by status"
             SelectedIndexChanged="FilterPickerOptions_SelectedIndexChanged"
             Grid.Row="2">
+
             <Picker.Items>
                 <x:String>All</x:String>
                 <x:String>Want to Read</x:String>
@@ -44,66 +46,85 @@
         </Picker>
 
         <!-- display all books saved in the library -->
-        <CollectionView x:Name="LibraryCollection"
-                        SelectionMode="Single"
-                        SelectionChanged="LibraryCollection_SelectionChanged"
-                        Grid.Row="3">
+        <CollectionView 
+                x:Name="LibraryCollection"
+                SelectionMode="Single"
+                SelectionChanged="LibraryCollection_SelectionChanged"
+                Grid.Row="3">
 
             <!-- message displayed when there are no books -->
             <CollectionView.EmptyView>
-                <Label Text="Your library is empty"
-              HorizontalOptions="Center"
-              VerticalOptions="Center"/>
+             <Label 
+                 Text="Your library is empty"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"/>
             </CollectionView.EmptyView>
-
 
             <!-- decides how each book will look -->
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
-                    <!-- place the cover and book details next to each other -->
-                    <HorizontalStackLayout Padding="10" Spacing="15">
+                    <Border
+                        BackgroundColor="{StaticResource CardColor}"
+                        StrokeThickness="0"
+                        Padding="12"
+                        Margin="0.5">
 
-                        <!-- display the cover -->
-                        <Image 
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+
+                        <!-- place the cover and book details next to each other -->
+                        <HorizontalStackLayout Spacing="15">
+
+                            <!-- display the cover -->
+                            <Image 
                            Source="{Binding CoverUrl}"
                            HeightRequest="{DynamicResource CoverHeight}"
-                           WidthRequest="70"
+                           WidthRequest="80"
                            Aspect="AspectFit"/>
 
-                        <!-- display the book information -->
-                        <VerticalStackLayout VerticalOptions="Center">
+                            <!-- display the book information -->
+                            <VerticalStackLayout 
+                            VerticalOptions="Center"
+                            Spacing="5">
 
-                            <!-- display thr book title -->
-                            <Label Text="{Binding Title}"
+                                <!-- display thr book title -->
+                                <Label Text="{Binding Title}"
                                FontSize="18"
                                FontAttributes="Bold"/>
 
-                            <!-- display thr author name -->
-                            <Label Text="{Binding AuthorLabel}"
+                                <!-- display thr author name -->
+                                <Label
+                               Text="{Binding AuthorLabel}"
                                FontSize="14"/>
 
-                            <!-- display the first publication year -->
-                            <Label Text="{Binding FirstPublishYear}"
-                              FontSize="12"/>
+                                <!-- display the first publication year -->
+                                <Label
+                              Text="{Binding FirstPublishYear}"
+                              FontSize="12"
+                              TextColor="Gray"/>
 
-                            <!-- display the reading status -->
-                            <Label Text="{Binding Status}"
+                                <!-- display the reading status -->
+                                <Label 
+                                Text="{Binding Status}"
+                                FontSize="12"
+                                TextColor="Grey"/>
+
+                                <!-- display  the progress-->
+                                <Label Text="{Binding ProgressText}"
                                    FontSize="12"
-                                   TextColor="Violet"/>
-                            <!-- display  the progress-->
-                            <Label Text="{Binding ProgressText}"
+                                   TextColor="Grey"/>
+
+                                <!--display the rating-->
+                                <Label Text="{Binding RatingText}"
                                    FontSize="12"
-                                   TextColor="Violet"/>
+                                   TextColor="Grey"/>
 
-                            <!--display the rating-->
-                            <Label Text="{Binding RatingText}"
-                                   FontSize="12"
-                                   TextColor="Violet"/>
+                            </VerticalStackLayout>
 
-                        </VerticalStackLayout>
-
-                    </HorizontalStackLayout>
+                        </HorizontalStackLayout>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 

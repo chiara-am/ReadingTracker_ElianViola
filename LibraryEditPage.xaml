@@ -91,10 +91,10 @@
                              Text="Total Pages"
                              FontAttributes="Bold"/>
 
-                            <Entry
+                            <!--   <Entry
                                     x:Name="TotalPagesEntry"
                                     Keyboard="Numeric"
-                                    TextChanged="TotalPagesEntry_TextChanged"/>
+                                    TextChanged="TotalPagesEntry_TextChanged"/> -->
 
                         </VerticalStackLayout>
                     </Grid>

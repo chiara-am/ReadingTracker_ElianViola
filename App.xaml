@@ -11,9 +11,9 @@
             </ResourceDictionary.MergedDictionaries>
 
             <!--app colors-->
-            <Color x:Key="PrimaryColor">#f4acb7</Color>
-            <Color x:Key="DangerColor">#9d8189</Color>
-            <Color x:Key="CardColor">#ffe5d9</Color>
+            <Color x:Key="PrimaryColor">#9d8189</Color>
+            <Color x:Key="DangerColor">#da2c38</Color>
+            <Color x:Key="CardColor">#f4acb7</Color>
 
             <!-- every button colors-->
             <Style TargetType="Button">
