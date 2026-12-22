@@ -121,7 +121,7 @@
                           ValueChanged="RatingStepper_ValueChanged" />
 
                         <Label x:Name="RatingLabel" 
-                              Text="0"
+                              Text=""
                               FontSize="Large"
                               VerticalOptions="Center"/>
                    

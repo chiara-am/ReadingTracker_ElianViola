@@ -26,19 +26,23 @@ public partial class LibraryPage : ContentPage
         }
         
         //cover size setting
-        string size = Preferences.Default.Get("CoverSize", "Small");
-        Resources["CoverHeight"] = size == "Large" ? 140.0 : 80.0;
+        string size = Preferences.Default.Get("CoverSize", "Medium");
 
-        //default filter settings, used when the pafe first opens
-        if (FilterPicker.SelectedIndex < 0) {
-            FilterPicker.SelectedItem = Preferences.Default.Get("DefaultFilter", "All");
-            
-            //if the saves text is not in the list use all
-            if(FilterPicker.SelectedIndex < 0)
-            {
-                FilterPicker.SelectedIndex = 0;
-            }
+        if (size == "Small")
+        {
+            Resources["CoverHeight"] = 80.0;
+            Resources["CoverWidth"] = 55.0;
+        } else if(size == "Large")
+        {
+            Resources["CoverHeight"] = 160.0;
+            Resources["CoverWidth"] = 110.0;
         }
+        else
+        {
+            Resources["CoverHeight"] = 120.0;
+            Resources["CoverWidth"] = 80.0;
+        }
+
         RefreshList();
     }
 
@@ -54,6 +58,7 @@ public partial class LibraryPage : ContentPage
 
         //a new list so app itself is never changed
         List<LibraryBook> shown = new List<LibraryBook>();
+
         foreach (LibraryBook book in App.Library)
         {
             //search the title must contain the typed text
@@ -68,10 +73,25 @@ public partial class LibraryPage : ContentPage
             }
 
             shown.Add(book);
-
-
         }
 
+        //get the saved sorting preference
+        string sortBy = Preferences.Default.Get("SortBy", "Title");
+
+        //sort the books according to the selected option
+        if (sortBy == "Title")
+        {
+            shown = shown.OrderBy(book => book.Title).ToList();
+        } else if (sortBy == "Author")
+        {
+            shown = shown.OrderBy(book => book.AuthorLabel).ToList();
+        }
+        else if (sortBy == "Year")
+        {
+            shown = shown.OrderBy(book => book.FirstPublishYear).ToList();
+        }
+
+        //display the filteres and sorted books
         LibraryCollection.ItemsSource = shown;
     }
 

@@ -66,6 +66,7 @@ namespace ReadingTracker_ElianViola.Models
 
         //rating 0 to 5 and review
         public int Rating { get; set; }
+        
         public String Review { get; set; } = "";
 
 
@@ -86,15 +87,9 @@ namespace ReadingTracker_ElianViola.Models
             }
         }
 
-        //builds a text like rating 4/5 
+        //add a starts for the rating
         [JsonIgnore]
-        public string RatingText
-        {
-            get
-            {
-                return "Rating: " + Rating + " /5";
-            }
-        }
+        public string RatingStars => new string('⭐', Rating);
 
 
 

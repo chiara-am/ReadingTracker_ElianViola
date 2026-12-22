@@ -5,10 +5,9 @@
              Title="LibraryPage">
 
     <ContentPage.Resources>
-        <x:Double 
-         x:Key="CoverHeight">120
-        </x:Double>
-        
+        <x:Double  x:Key="CoverHeight">120 </x:Double>
+        <x:Double  x:Key="CoverWidth">80</x:Double>
+
     </ContentPage.Resources>
 
 
@@ -81,7 +80,7 @@
                             <Image 
                            Source="{Binding CoverUrl}"
                            HeightRequest="{DynamicResource CoverHeight}"
-                           WidthRequest="80"
+                           WidthRequest="{DynamicResource CoverWidth}"
                            Aspect="AspectFit"/>
 
                             <!-- display the book information -->
@@ -116,8 +115,8 @@
                                    FontSize="12"/>
 
                                 <!--display the rating-->
-                                <Label Text="{Binding RatingText}"
-                                   FontSize="12"/>
+                                <Label Text="{Binding RatingStars}"
+                                   FontSize="16"/>
 
                             </VerticalStackLayout>
 

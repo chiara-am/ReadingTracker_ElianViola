@@ -18,7 +18,7 @@ public partial class SettingsPage : ContentPage
 
         //load the saves values
         ThemeSwitch.IsToggled = Preferences.Default.Get("DarkTheme", false);
-        DefaultFilterPicker.SelectedItem = Preferences.Default.Get("DefaultFilter", "All");
+        SortByPicker.SelectedItem = Preferences.Default.Get("SortBy", "Title");
         CoverSizePicker.SelectedItem = Preferences.Default.Get("CoverSize", "Medium");
 
         _loading = false;
@@ -38,14 +38,14 @@ public partial class SettingsPage : ContentPage
     }
 
     //setting 2: save the default filter
-    private void DefaultFilterPicker_SelectedIndexChanged(object sender, EventArgs e)
+    private void SortByPicker_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (_loading || DefaultFilterPicker.SelectedItem==null)
+        if (_loading || SortByPicker.SelectedItem==null)
         {
             return;
         }
 
-        Preferences.Default.Set("DefaultFilter",DefaultFilterPicker.SelectedItem.ToString());
+        Preferences.Default.Set("SortBy", SortByPicker.SelectedItem.ToString());
     }
 
     //settings 3: save the cover size
@@ -58,4 +58,5 @@ public partial class SettingsPage : ContentPage
 
         Preferences.Default.Set("CoverSize", CoverSizePicker.SelectedItem.ToString());
     }
+
 }

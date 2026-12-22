@@ -10,46 +10,112 @@
         <VerticalStackLayout 
             Padding="20"
             Spacing="10">
-            <!-- settings 1: app theme-->
+
             <Label 
-                Text="App Theme"
-                FontAttributes="Bold"/>
-            <Switch 
-                x:Name="ThemeSwitch"
-                Toggled="ThemeSwitch_Toggled"/>
+                  Text="Settings"
+                  FontAttributes="Bold"
+                  FontSize="28"
+                  HorizontalOptions="Center"/>
+
+            <Border Padding="18" StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="15">
+                    <!-- settings 1: app theme-->
+                    <Label 
+                Text="Appearence"
+                FontAttributes="Bold"
+                FontSize="20"/>
+
+                    <Label 
+                        Text="Choose the appereance of your app"/>
+
+                    <Grid 
+                         ColumnDefinitions="*,Auto,*"
+                         ColumnSpacing="10">
+
+                        <VerticalStackLayout 
+                            Grid.Column="0"
+                            Spacing="4">
+                            <Label 
+                             Text="Light Mode"
+                             FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+
+                        <Switch 
+                             x:Name="ThemeSwitch"
+                             Toggled="ThemeSwitch_Toggled"
+                             Grid.Column="1"
+                            VerticalOptions="Center"/>
+
+                        <VerticalStackLayout 
+                            Grid.Column="2"
+                            Spacing="4">
+
+                            <Label 
+                            Text="Dark Mode"
+                            FontAttributes="Bold"
+                            HorizontalOptions="End"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </VerticalStackLayout>
+
+            </Border>
 
             <!-- settings 2: which filter the library starts with-->
-            <Label 
-                 Text="Default library filter"
-                 FontAttributes="Bold"/>
-            <Picker
-                x:Name="DefaultFilterPicker"
-                SelectedIndexChanged="DefaultFilterPicker_SelectedIndexChanged">
-                <Picker.Items>
-                    <x:String>All</x:String>
-                    <x:String>Want to Read</x:String>
-                    <x:String>Currently Reading</x:String>
-                    <x:String>Completed</x:String>
-                </Picker.Items>
-            </Picker>
+            <Border Padding="18"
+                    StrokeShape="RoundRectangle 15">
 
-            <!--setting 3: size if the covers in the library-->
-            <Label 
-                 Text="Cover Size in Library"
-                 FontAttributes="Bold"/>
+                <VerticalStackLayout Spacing="12">
 
-            <Picker
-              x:Name="CoverSizePicker"
-               SelectedIndexChanged="CoverSizePicker_SelectedIndexChanged">
-                <Picker.Items>
-                    <x:String>Small</x:String>
-                    <x:String>Medium</x:String>
-                    <x:String>Large</x:String>
-                </Picker.Items>
-            </Picker>
-            
-         
+                    <Label 
+                          Text="Library Sorting"
+                          FontSize="20"
+                          FontAttributes="Bold"/>
 
+                    <Label
+                        Text="Choose how your books are organised"/>
+
+                    <Picker
+                             x:Name="SortByPicker"
+                             SelectedIndexChanged="SortByPicker_SelectedIndexChanged"
+                             Title="Sort books by">
+                        <Picker.Items>
+                            <x:String>Title</x:String>
+                            <x:String>Author</x:String>
+                            <x:String>Year</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Padding="18"
+                    StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!--setting 3: size if the covers in the library-->
+                    <Label 
+                          Text="Cover Display"
+                           FontSize="20"
+                           FontAttributes="Bold"/>
+
+                    <Label 
+                            Text="Choose the size of book covers in your library"/>
+
+                    <Picker
+                          x:Name="CoverSizePicker"
+                          SelectedIndexChanged="CoverSizePicker_SelectedIndexChanged">
+                        <Picker.Items>
+                            <x:String>Small</x:String>
+                            <x:String>Medium</x:String>
+                            <x:String>Large</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

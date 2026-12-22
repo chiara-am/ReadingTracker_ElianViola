@@ -34,7 +34,7 @@ public partial class LibraryEditPage : ContentPage
         TotalPagesLabel.Text = "Total Pages: " + Book.TotalPages;
 
         RatingStepper.Value = Book.Rating;
-        RatingLabel.Text = Book.Rating.ToString();
+        RatingLabel.Text = new string('⭐', Book.Rating);
         ReviewEditor.Text = Book.Review;
 
         MessageLabel.Text = "";
@@ -145,7 +145,7 @@ public partial class LibraryEditPage : ContentPage
 
     private void RatingStepper_ValueChanged(object sender, ValueChangedEventArgs e)
     {
-        RatingLabel.Text = RatingStepper.Value.ToString();
+        RatingLabel.Text = new string('⭐', (int)RatingStepper.Value);
     }
 
     //runs when the user picks differetn status
@@ -157,7 +157,7 @@ public partial class LibraryEditPage : ContentPage
         //if the book is no longer completed clear rating and review
         if (status != "Completed")
         {
-            RatingLabel.Text = "0";
+            RatingLabel.Text = "";
             RatingStepper.Value = 0;
             ReviewEditor.Text = "";
 
@@ -313,13 +313,5 @@ public partial class LibraryEditPage : ContentPage
 
     }
 
-    // private void TotalPagesEntry_TextChanged(object sender, TextChangedEventArgs e)
-    //  {
-    //if book is completed the current page equals the total pages
-    //     string status = StatusPicker.SelectedItem?.ToString() ?? "";
-    //      if (status == "Completed")
-    //     {
-    //        CurrentPagesEntry.Text = TotalPagesEntry.Text;
-    //    }
-    // }
+  
 }
