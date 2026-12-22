@@ -31,7 +31,7 @@ namespace ReadingTracker_ElianViola
 
             //build the webaddress, only ask for fields needed
             string url = "https://openlibrary.org/search.json?title=" + safeText
-                + "&fields=key,title,author_name,first_publish_year,cover_i,edition_count"
+                + "&fields=key,title,author_name,first_publish_year,cover_i,edition_count,number_of_pages_median"
                 + "&limit=20"; //limit to 20 books
 
            
@@ -152,7 +152,7 @@ namespace ReadingTracker_ElianViola
                     safe += c;
                 }
             }
-            return Path.Combine(FileSystem.Current.AppDataDirectory, "search_" + safe + ".json");
+            return Path.Combine(FileSystem.Current.AppDataDirectory, "search2_" + safe + ".json");
         }
     
     

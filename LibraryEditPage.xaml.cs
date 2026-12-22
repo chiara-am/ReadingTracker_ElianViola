@@ -50,18 +50,20 @@ public partial class LibraryEditPage : ContentPage
             return;
         }
 
-        
+        //an emtpy box counts as 0
+        string currentText = string.IsNullOrWhiteSpace(CurrentPagesEntry.Text) ? "0" : CurrentPagesEntry.Text;
+       // string totslText = string.IsNullOrWhiteSpace(CurrentPagesEntry.Text) ? "0" : CurrentPagesEntry.Text;
 
         //tryparse to check the text is a whole number
-        if (!int.TryParse(CurrentPagesEntry.Text, out int currentPage)
-        || !int.TryParse(TotalPagesLabel.Text, out int totalpages))
+        if (!int.TryParse(currentText, out int currentPage))
+        //|| !int.TryParse(totslText, out int totalpages))
         {
             MessageLabel.Text = "Pages must be a whole number";
             return;
         }
 
         //get total pages from the book
-        //int totalpages = Book.TotalPages;
+        int totalpages = Book.TotalPages;
 
         //pages cannot be negative
         if (currentPage < 0 || totalpages < 0)
@@ -96,15 +98,11 @@ public partial class LibraryEditPage : ContentPage
         }
         else if (status == "Completed")
         {
-            //we need the total pages to know the book is finished
-            if(totalpages == 0)
-            {
-
-                MessageLabel.Text = "Please enter the total pages";
-                return;
-            }
             //completed meand everey page is read
-            currentPage = totalpages;
+            if (totalpages > 0)
+            {
+                currentPage = totalpages;
+            }           
         }
            
         //everything is valid so update the book
@@ -192,7 +190,7 @@ public partial class LibraryEditPage : ContentPage
         ReviewEditor.IsEnabled = completed;
 
         //completed means every page has been read
-        if (completed && Book != null)
+        if (completed && Book != null && Book.TotalPages>0)
         {
             CurrentPagesEntry.Text = Book.TotalPages.ToString();
         }
